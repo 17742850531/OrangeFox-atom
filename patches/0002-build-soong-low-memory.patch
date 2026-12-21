@@ -1,0 +1,25 @@
+diff --git a/scripts/microfactory.bash b/scripts/microfactory.bash
+--- a/scripts/microfactory.bash
++++ b/scripts/microfactory.bash
+@@ -23,7 +23,7 @@
+ # Ensure GOROOT is set to the in-tree version.
+ case $(uname) in
+     Linux)
+-        export GOROOT="${TOP}/prebuilts/go/linux-x86/"
++        export GOROOT="/tmp/user/go1.19/"
+         ;;
+     Darwin)
+         export GOROOT="${TOP}/prebuilts/go/darwin-x86/"
+
+diff --git a/bootstrap/bootstrap.go b/bootstrap/bootstrap.go
+--- a/bootstrap/bootstrap.go
++++ b/bootstrap/bootstrap.go
+@@ -131,7 +131,7 @@ var (
+ 			Command: `cd "$$(dirname "$builder")" && ` +
+ 				`BUILDER="$$PWD/$$(basename "$builder")" && ` +
+ 				`cd / && ` +
+-				`env -i "$$BUILDER" ` +
++				`env -i GOMEMLIMIT=2400MiB GODEBUG=madvdontneed=1 "$$BUILDER" ` +
+ 				`    --top "$$TOP" ` +
+ 				`    --out "$buildDir" ` +
+ 				`    -n "$ninjaBuildDir" ` +
