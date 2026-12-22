@@ -1,0 +1,50 @@
+diff --git a/bootstrap/bootstrap.go b/bootstrap/bootstrap.go
+index d5befd9..8af6662 100644
+--- a/bootstrap/bootstrap.go
++++ b/bootstrap/bootstrap.go
+@@ -131,7 +131,7 @@ var (
+ 			Command: `cd "$$(dirname "$builder")" && ` +
+ 				`BUILDER="$$PWD/$$(basename "$builder")" && ` +
+ 				`cd / && ` +
+-				`env -i "$$BUILDER" ` +
++				`env -i GOMEMLIMIT=1900MiB GODEBUG=madvdontneed=1 "$$BUILDER" ` +
+ 				`    --top "$$TOP" ` +
+ 				`    --out "$buildDir" ` +
+ 				`    -n "$ninjaBuildDir" ` +
+diff --git a/bootstrap/config.go b/bootstrap/config.go
+index a29ba76..b31d7ed 100644
+--- a/bootstrap/config.go
++++ b/bootstrap/config.go
+@@ -16,10 +16,7 @@ package bootstrap
+ 
+ import (
+ 	"fmt"
+-	"os"
+-	"path/filepath"
+ 	"runtime"
+-	"strings"
+ 
+ 	"github.com/google/blueprint"
+ )
+@@ -48,16 +45,11 @@ var (
+ 		return c.NinjaBuildDir()
+ 	})
+ 	goRootVariable = bootstrapVariable("goRoot", func(c BootstrapConfig) string {
+-		goroot := runtime.GOROOT()
+-		// Prefer to omit absolute paths from the ninja file
+-		if cwd, err := os.Getwd(); err == nil {
+-			if relpath, err := filepath.Rel(cwd, goroot); err == nil {
+-				if !strings.HasPrefix(relpath, "../") {
+-					goroot = relpath
+-				}
+-			}
+-		}
+-		return goroot
++		// [local recovery build] Always emit an absolute GOROOT. soong_build runs with
++		// cwd=/, so the old "relativize if not ../" logic turned /home/user/go1.19
++		// into "home/user/go1.19" in soong/build.ninja, which ninja then failed to
++		// find (".../pkg/tool/linux_amd64/compile missing and no known rule").
++		return runtime.GOROOT()
+ 	})
+ 	compileCmdVariable = bootstrapVariable("compileCmd", func(c BootstrapConfig) string {
+ 		return "$goRoot/pkg/tool/" + runtime.GOOS + "_" + runtime.GOARCH + "/compile"

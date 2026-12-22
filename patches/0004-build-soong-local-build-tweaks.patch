@@ -1,0 +1,53 @@
+diff --git a/finder/finder.go b/finder/finder.go
+index 5413fa6..61940dc 100644
+--- a/finder/finder.go
++++ b/finder/finder.go
+@@ -805,9 +805,19 @@ func (f *Finder) loadBytes(id int, data []byte) (m *pathMap, dirsToWalk []string
+ 	tempMap := newPathMap("/")
+ 	stats := make([]statResponse, len(cachedNodes))
+ 
+-	for i, node := range cachedNodes {
+-		// check the file system for an updated timestamp
+-		stats[i] = f.statDirSync(node.Path)
++	if os.Getenv("SOONG_FINDER_TRUST_CACHE") == "1" {
++		// [local recovery build] Trust the cached per-directory stat data instead of
++		// re-statting every cached directory. On the slow fuse filesystem used here the
++		// validation walk alone takes 5+ minutes per soong_ui run. Only enable when the
++		// source tree is known unchanged since the last full scan (files.db).
++		for i, node := range cachedNodes {
++			stats[i] = node.statResponse
++		}
++	} else {
++		for i, node := range cachedNodes {
++			// check the file system for an updated timestamp
++			stats[i] = f.statDirSync(node.Path)
++		}
+ 	}
+ 
+ 	dirsToWalk = []string{}
+@@ -139,12 +139,10 @@ func (osFs) ViewId() (id string) {
+ 	}
+ 	username := user.Username
+ 
+-	hostname, err := os.Hostname()
+-	if err != nil {
+-		return ""
+-	}
+-
+-	return username + "@" + hostname
++	// [local recovery build] Do not include the hostname in the ViewId: the sandbox
++	// hostname changes every time the VM is restarted, which would invalidate the
++	// finder cache (files.db) on every run and force a 5+ minute full rescan.
++	return username
+ }
+ 
+ type Clock struct {
+@@ -23,7 +23,7 @@
+ # Ensure GOROOT is set to the in-tree version.
+ case $(uname) in
+     Linux)
+-        export GOROOT="${TOP}/prebuilts/go/linux-x86/"
++        export GOROOT="/home/user/go1.19/"
+         ;;
+     Darwin)
+         export GOROOT="${TOP}/prebuilts/go/darwin-x86/"

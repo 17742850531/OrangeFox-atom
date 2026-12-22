@@ -1,0 +1,33 @@
+diff --git a/core/config.mk b/core/config.mk
+index 2b0ae12..081f56d 100644
+--- a/core/config.mk
++++ b/core/config.mk
+@@ -450,7 +450,8 @@ endif
+ .KATI_READONLY := ALLOW_MISSING_DEPENDENCIES
+ 
+ TARGET_BUILD_USE_PREBUILT_SDKS :=
+-DISABLE_PREOPT :=
++# [local recovery build] force-disable dexpreopt: art/ is pruned in this tree
++DISABLE_PREOPT := true
+ ifneq (,$(TARGET_BUILD_APPS)$(TARGET_BUILD_UNBUNDLED_IMAGE))
+   DISABLE_PREOPT := true
+   ifndef UNBUNDLED_BUILD_SDKS_FROM_SOURCE
+@@ -606,6 +607,18 @@ EXTRACT_KERNEL := build/make/tools/extract_kernel.py
+ # Path to tools.jar
+ HOST_JDK_TOOLS_JAR := $(ANDROID_JAVA8_HOME)/lib/tools.jar
+ 
++# Darth9
++# OrangeFox post script
++FOX_CURRENT_DEV_STR := $(shell git -C bootable/recovery log -1 --format='%ad (%h)' --date=short)
++ifdef NOT_ORANGEFOX
++  FOX_VENDOR :=
++  BASH :=
++else
++  FOX_VENDOR := vendor/recovery/OrangeFox_A12.sh
++  BASH := bash
++endif
++# Darth9
++
+ APICHECK_COMMAND := $(JAVA) -Xmx4g -jar $(APICHECK) --no-banner --compatible-output=no
+ 
+ # Boolean variable determining if the allow list for compatible properties is enabled
