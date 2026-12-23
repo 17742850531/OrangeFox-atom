@@ -1,0 +1,8 @@
+frameworks/hardware/interfaces/automotive
+frameworks/hardware/interfaces/bufferhub
+frameworks/hardware/interfaces/cameraservice
+frameworks/hardware/interfaces/displayservice
+frameworks/hardware/interfaces/schedulerservice
+frameworks/hardware/interfaces/sensorservice
+frameworks/hardware/interfaces/vr
+system/tools/hidl/test

@@ -1,0 +1,10 @@
+diff --git a/version.h b/version.h
+new file mode 100644
+index 0000000..1deb035
+--- /dev/null
++++ b/version.h
+@@ -0,0 +1,4 @@
++/* [local recovery build] version.h was missing from this tree (normally generated
++ * by e2fsprogs configure from README.version); values taken from README.version. */
++#define E2FSPROGS_VERSION "1.45.4"
++#define E2FSPROGS_DATE "01-Jan-2020"

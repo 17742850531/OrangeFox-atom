@@ -1,0 +1,135 @@
+diff --git a/android_icu4c/Android.bp b/android_icu4c/Android.bp
+index f0fbd03..7ce9b1e 100644
+--- a/android_icu4c/Android.bp
++++ b/android_icu4c/Android.bp
+@@ -35,6 +35,7 @@ cc_library_headers {
+     export_include_dirs: ["include"],
+     apex_available: [
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+     target: {
+         windows: {
+diff --git a/android_icu4j/Android.bp b/android_icu4j/Android.bp
+index 5018ef3..4be373a 100644
+--- a/android_icu4j/Android.bp
++++ b/android_icu4j/Android.bp
+@@ -106,6 +106,7 @@ java_library_static {
+     dxflags: ["--core-library"],
+     apex_available: [
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+     errorprone: {
+         javacflags: [
+@@ -125,6 +126,7 @@ java_library {
+     ],
+     apex_available: [
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+     permitted_packages: [
+         "android.icu",
+diff --git a/android_icu4j/libcore_bridge/src/native/Android.bp b/android_icu4j/libcore_bridge/src/native/Android.bp
+index 28642cc..624ecf8 100644
+--- a/android_icu4j/libcore_bridge/src/native/Android.bp
++++ b/android_icu4j/libcore_bridge/src/native/Android.bp
+@@ -57,5 +57,6 @@ cc_library_shared {
+     },
+     apex_available: [
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+ }
+diff --git a/icu4c/source/Android.bp b/icu4c/source/Android.bp
+index 7ed0cfb..3804481 100644
+--- a/icu4c/source/Android.bp
++++ b/icu4c/source/Android.bp
+@@ -41,6 +41,7 @@ cc_library {
+     srcs: ["stubdata/stubdata.cpp"],
+     apex_available: [
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+     header_libs: [
+         "libicuuc_headers",
+diff --git a/icu4c/source/common/Android.bp b/icu4c/source/common/Android.bp
+index 1999c97..9e96f26 100644
+--- a/icu4c/source/common/Android.bp
++++ b/icu4c/source/common/Android.bp
+@@ -89,6 +89,7 @@ cc_library_headers {
+     export_include_dirs: ["."],
+     apex_available: [
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+     target: {
+         windows: {
+@@ -109,6 +110,7 @@ cc_library {
+     defaults: ["libicuuc_defaults"],
+     apex_available: [
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+     target: {
+         android: {
+diff --git a/icu4c/source/i18n/Android.bp b/icu4c/source/i18n/Android.bp
+index 6aafa21..61f7754 100644
+--- a/icu4c/source/i18n/Android.bp
++++ b/icu4c/source/i18n/Android.bp
+@@ -60,6 +60,7 @@ cc_library_headers {
+     export_include_dirs: ["."],
+     apex_available: [
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+     target: {
+         windows: {
+diff --git a/libandroidicu/Android.bp b/libandroidicu/Android.bp
+index 13ed342..520bdbf 100644
+--- a/libandroidicu/Android.bp
++++ b/libandroidicu/Android.bp
+@@ -112,6 +112,7 @@ cc_library_headers {
+         "com.android.art",
+         "com.android.art.debug",
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+ 
+     // include/unicode/: Includes modified C headers from ICU4C,
+diff --git a/libandroidicuinit/Android.bp b/libandroidicuinit/Android.bp
+index 9ecab47..3a2aebf 100644
+--- a/libandroidicuinit/Android.bp
++++ b/libandroidicuinit/Android.bp
+@@ -59,6 +59,7 @@ cc_library_static {
+     },
+     apex_available: [
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+     visibility: [
+         "//external/icu/icu4c/source/common",
+diff --git a/libicu/Android.bp b/libicu/Android.bp
+index 4988d0b..dd6eb03 100644
+--- a/libicu/Android.bp
++++ b/libicu/Android.bp
+@@ -53,6 +53,7 @@ cc_library_shared {
+     ],
+     apex_available: [
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+     stubs: {
+         symbol_file: "libicu.map.txt",
+diff --git a/libicu/src/Android.bp b/libicu/src/Android.bp
+index c4050a9..0c4a47f 100644
+--- a/libicu/src/Android.bp
++++ b/libicu/src/Android.bp
+@@ -38,6 +38,7 @@ cc_library_static {
+     ],
+     apex_available: [
+         "com.android.i18n",
++        "//apex_available:platform", // [local recovery build] allow platform deps
+     ],
+     target: {
+         native_bridge: {
