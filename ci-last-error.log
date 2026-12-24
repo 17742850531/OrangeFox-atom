@@ -1,9 +1,5 @@
 ci_build.sh exit=1
 --- last 150 lines of build.log ---
-Setting up libx32atomic1 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up cpp-11 (11.4.0-1ubuntu1~22.04.5) ...
-Setting up lib32itm1 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up python2.7 (2.7.18-13ubuntu1.5) ...
 Setting up libegl-dev:amd64 (1.4.0-1) ...
 Setting up libpython2-stdlib:amd64 (2.7.18-3) ...
 Setting up libx32gcc-s1 (12.3.0-1ubuntu1~22.04.5) ...
@@ -76,6 +72,7 @@ Services to be restarted:
  systemctl restart systemd-journald.service
  systemctl restart systemd-networkd.service
  systemctl restart systemd-resolved.service
+ systemctl restart systemd-timedated.service
  systemctl restart systemd-udevd.service
 
 Service restarts being deferred:
@@ -147,6 +144,9 @@ HEAD is now at ee817a2 更新 README.md
 -- apply: device/xiaomi/atom  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0002-device-xiaomi-atom-splash.patch
 -- apply: build/make  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0003-build-make-disable-dexpreopt.patch
 -- apply: build/soong  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0004-build-soong-local-build-tweaks.patch
-error: patch failed: finder/finder.go:139
-error: finder/finder.go: patch does not apply
-APPLY FAILED: build/soong /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0004-build-soong-local-build-tweaks.patch
+-- apply: build/blueprint  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0005-build-blueprint-bootstrap-build-tweaks.patch
+-- apply: external/icu  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0006-external-icu-apex-available-platform.patch
+-- apply: build/make  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0007-build-make-tools-check-radio-versions-py3.patch
+-- apply: external/e2fsprogs  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0008-external-e2fsprogs-add-version-h.patch
+error: version.h: already exists in working directory
+APPLY FAILED: external/e2fsprogs /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0008-external-e2fsprogs-add-version-h.patch
