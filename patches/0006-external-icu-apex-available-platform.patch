@@ -133,6 +133,3 @@ index c4050a9..0c4a47f 100644
      ],
      target: {
          native_bridge: {
-diff --git a/libicu/Android.bp b/libicu/Android.bp
---- /dev/null
-+++ b/libicu/Android.bp
