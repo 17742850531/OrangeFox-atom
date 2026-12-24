@@ -1,0 +1,140 @@
+name: Build OrangeFox Recovery (atom / MT6873)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'patches/**'
+      - 'files/**'
+      - '.github/workflows/build-recovery.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout builder repo
+        uses: actions/checkout@v4
+        with:
+          path: builder
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: false
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: false
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            git-core gnupg flex bison build-essential zip curl zlib1g-dev \
+            gcc-multilib g++-multilib libc6-dev-i386 lib32ncurses5-dev \
+            x11proto-core-dev libx11-dev lib32z1-dev libgl1-mesa-dev \
+            libxml2-utils xsltproc unzip fontconfig python3 \
+            python-is-python3 rsync bc cpio kmod libssl-dev
+
+      - name: Install repo tool and Go 1.19
+        run: |
+          mkdir -p ~/bin
+          curl -sSL https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+          chmod +x ~/bin/repo
+          wget -q https://go.dev/dl/go1.19.13.linux-amd64.tar.gz -O /tmp/go.tgz
+          sudo mkdir -p /home/user
+          sudo tar -C /home/user -xzf /tmp/go.tgz
+          sudo mv /home/user/go /home/user/go1.19
+
+      - name: repo init + sync (minimal-manifest-twrp, twrp-12.1)
+        run: |
+          export PATH=~/bin:$PATH
+          git config --global user.email builder@local
+          git config --global user.name builder
+          mkdir -p $SRC && cd $SRC
+          repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1 --depth=1
+          repo sync -c -j4
+        env:
+          SRC: ${{ github.workspace }}/src
+
+      - name: OrangeFox bootable/recovery + atom device tree
+        run: |
+          cd $SRC
+          rm -rf bootable/recovery
+          git clone -b fox_12.1 https://gitlab.com/OrangeFox/bootable/Recovery.git bootable/recovery
+          git -C bootable/recovery checkout 0adbed89 || true
+          git clone https://github.com/HuaZoffice/OFRP-device_xiaomi_atom device/xiaomi/atom
+          git -C device/xiaomi/atom log -1 --oneline
+        env:
+          SRC: ${{ github.workspace }}/src
+
+      - name: Apply patches + DnsResolver stub + find-ignore pruning + module_paths lists
+        run: |
+          set -e
+          cd $SRC
+          B=${{ github.workspace }}/builder
+          git -C bootable/recovery    apply $B/patches/0001-bootable-recovery-orangefox-release-r11.3.patch
+          git -C device/xiaomi/atom   apply $B/patches/0002-device-xiaomi-atom-splash.patch
+          git -C build/make           apply $B/patches/0003-build-make-disable-dexpreopt.patch
+          git -C build/soong          apply $B/patches/0004-build-soong-local-build-tweaks.patch
+          git -C build/blueprint      apply $B/patches/0005-build-blueprint-bootstrap-build-tweaks.patch
+          git -C external/icu         apply $B/patches/0006-external-icu-apex-available-platform.patch
+          git -C build/make           apply $B/patches/0007-build-make-tools-check-radio-versions-py3.patch
+          git -C external/e2fsprogs   apply $B/patches/0008-external-e2fsprogs-add-version-h.patch
+          git -C system/security/keystore2 apply $B/patches/0009-system-security-keystore2-drop-missing-stats-libs.patch
+          cp $B/files/packages/modules/DnsResolver/Android.bp packages/modules/DnsResolver/Android.bp
+          while read -r p; do
+            [ -z "$p" ] && continue
+            mkdir -p "$(dirname "$p")"
+            touch "$p"
+          done < $B/patches/finder-prune-files.txt
+          mkdir -p $OUT/.module_paths
+          cp $B/patches/extra_Android.bp.list $B/patches/exclude_Android.bp.list $OUT/.module_paths/
+        env:
+          SRC: ${{ github.workspace }}/src
+          OUT: ${{ github.workspace }}/out
+
+      - name: Build Recovery
+        run: |
+          set -o pipefail
+          cd $SRC
+          export LC_ALL=C ALLOW_MISSING_DEPENDENCIES=true
+          source build/envsetup.sh >/dev/null 2>&1 || true
+          source device/xiaomi/atom/vendorsetup.sh >/dev/null 2>&1 || true
+          export TARGET_PRODUCT=twrp_atom TARGET_BUILD_VARIANT=eng TARGET_BUILD_TYPE=release
+          export TARGET_BUILD_APPS= TARGET_PLATFORM_VERSION=
+          export OUT_DIR=$OUT ANDROID_BUILD_TOP=$PWD
+          build/soong/soong_ui.bash --build-mode --all-modules --dir="$PWD" --skip-soong-tests -j4 adbd recoveryimage 2>&1 | tee $OUT/build.log
+        env:
+          SRC: ${{ github.workspace }}/src
+          OUT: ${{ github.workspace }}/out
+
+      - name: Collect artifacts
+        if: always()
+        run: |
+          mkdir -p dist
+          cp $OUT/target/product/atom/recovery.img dist/ 2>/dev/null || true
+          cp $OUT/target/product/atom/recovery.zip dist/ 2>/dev/null || true
+          ls -la dist || true
+        env:
+          OUT: ${{ github.workspace }}/out
+
+      - name: Upload recovery image
+        uses: actions/upload-artifact@v4
+        with:
+          name: orangefox-atom-recovery
+          path: |
+            dist/recovery.img
+            dist/recovery.zip
+          if-no-files-found: error
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: ${{ github.workspace }}/out/build.log
+          if-no-files-found: ignore
