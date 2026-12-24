@@ -1,0 +1,31 @@
+name: Build OrangeFox Recovery v2 (atom)
+
+# v2：走 scripts/ci_build.sh 全流程（自包含，带 0010 libunwindstack patch 与 finder-prune 列表）
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/ci_build.sh'
+      - '.github/workflows/build-recovery-v2.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build via scripts/ci_build.sh
+        run: |
+          set -o pipefail
+          bash scripts/ci_build.sh 2>&1 | tee build.log
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orangefox-atom-output
+          path: |
+            dist/
+            build.log
+          if-no-files-found: warn
