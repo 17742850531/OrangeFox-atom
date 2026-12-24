@@ -1,5 +1,5 @@
 #!/bin/bash
-# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.1）
+# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.3）
 # 依赖仓库中已有的 patches/* 与 files/packages/modules/DnsResolver/Android.bp
 # 失败时把 build.log 末尾 150 行推到仓库的 ci-last-error.log（用 GH_TOKEN），方便看不到 Actions 日志时定位
 set -euo pipefail
@@ -71,7 +71,7 @@ apply build/soong              "$B/patches/0004-build-soong-local-build-tweaks.p
 apply build/blueprint          "$B/patches/0005-build-blueprint-bootstrap-build-tweaks.patch"
 apply external/icu             "$B/patches/0006-external-icu-apex-available-platform.patch"
 apply build/make               "$B/patches/0007-build-make-tools-check-radio-versions-py3.patch"
-apply external/e2fsprogs       "$B/patches/0008-external-e2fsprogs-add-version-h.patch"
+if [ -f external/e2fsprogs/version.h ]; then echo "-- skip 0008: external/e2fsprogs/version.h already exists in this tree"; else apply external/e2fsprogs "$B/patches/0008-external-e2fsprogs-add-version-h.patch"; fi
 apply system/security/keystore2 "$B/patches/0009-system-security-keystore2-drop-missing-stats-libs.patch"
 apply system/unwinding         "$B/patches/0010-system-unwinding-libunwindstack-no-dexfile.patch"
 
