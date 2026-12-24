@@ -1,6 +1,6 @@
 name: Build OrangeFox Recovery v2 (atom)
 
-# v2.1：走 scripts/ci_build.sh 全流程；失败时脚本会把 build.log 末尾推到 ci-last-error.log
+# v2.2：patches 0001/0003/0004/0006/0010 同步为已验证版本后重跑（触发本次 run）
 on:
   workflow_dispatch:
   push:
