@@ -1,8 +1,5 @@
 ci_build.sh exit=1
 --- last 150 lines of build.log ---
-Setting up libegl-dev:amd64 (1.4.0-1) ...
-Setting up libpython2-stdlib:amd64 (2.7.18-3) ...
-Setting up libx32gcc-s1 (12.3.0-1ubuntu1~22.04.5) ...
 Setting up libx32itm1 (12.3.0-1ubuntu1~22.04.5) ...
 Setting up python2 (2.7.18-3) ...
 Setting up lib32gomp1 (12.3.0-1ubuntu1~22.04.5) ...
@@ -72,7 +69,6 @@ Services to be restarted:
  systemctl restart systemd-journald.service
  systemctl restart systemd-networkd.service
  systemctl restart systemd-resolved.service
- systemctl restart systemd-timedated.service
  systemctl restart systemd-udevd.service
 
 Service restarts being deferred:
@@ -147,6 +143,10 @@ HEAD is now at ee817a2 更新 README.md
 -- apply: build/blueprint  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0005-build-blueprint-bootstrap-build-tweaks.patch
 -- apply: external/icu  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0006-external-icu-apex-available-platform.patch
 -- apply: build/make  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0007-build-make-tools-check-radio-versions-py3.patch
--- apply: external/e2fsprogs  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0008-external-e2fsprogs-add-version-h.patch
-error: version.h: already exists in working directory
-APPLY FAILED: external/e2fsprogs /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0008-external-e2fsprogs-add-version-h.patch
+-- skip 0008: external/e2fsprogs/version.h already exists in this tree
+-- apply: system/security/keystore2  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0009-system-security-keystore2-drop-missing-stats-libs.patch
+-- apply: system/unwinding  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0010-system-unwinding-libunwindstack-no-dexfile.patch
+
+========== 5 DnsResolver stub + GOMEMLIMIT + .find-ignore pruning + module_paths lists ==========
+
+========== 6 build (soong_ui --all-modules ... adbd recoveryimage) ==========
