@@ -25,6 +25,10 @@ index 5413fa6..61940dc 100644
  	}
  
  	dirsToWalk = []string{}
+diff --git a/finder/fs/fs.go b/finder/fs/fs.go
+index d2e3e4a..19be82e 100644
+--- a/finder/fs/fs.go
++++ b/finder/fs/fs.go
 @@ -139,12 +139,10 @@ func (osFs) ViewId() (id string) {
  	}
  	username := user.Username
@@ -42,6 +46,10 @@ index 5413fa6..61940dc 100644
  }
  
  type Clock struct {
+diff --git a/scripts/microfactory.bash b/scripts/microfactory.bash
+index 4bb6058..c6b77fa 100644
+--- a/scripts/microfactory.bash
++++ b/scripts/microfactory.bash
 @@ -23,7 +23,7 @@
  # Ensure GOROOT is set to the in-tree version.
  case $(uname) in
@@ -51,3 +59,57 @@ index 5413fa6..61940dc 100644
          ;;
      Darwin)
          export GOROOT="${TOP}/prebuilts/go/darwin-x86/"
+diff --git a/ui/build/finder.go b/ui/build/finder.go
+index 2eb84ca..912009c 100644
+--- a/ui/build/finder.go
++++ b/ui/build/finder.go
+@@ -165,6 +165,49 @@ func FindSources(ctx Context, config Config, f *finder.Finder) {
+ 	androidBps := f.FindNamedAt(".", "Android.bp")
+ 	// The files are named "Blueprints" only in the build/blueprint directory.
+ 	androidBps = append(androidBps, f.FindNamedAt("build/blueprint", "Blueprints")...)
++	// [local recovery build] Merge extra Android.bp paths listed in
++	// .module_paths/extra_Android.bp.list: directories that are pruned out of the
++	// finder cache via .find-ignore but whose modules are still needed by the build.
++	if extra, err := ioutil.ReadFile(filepath.Join(config.FileListDir(), "extra_Android.bp.list")); err == nil {
++		seen := map[string]bool{}
++		for _, p := range androidBps {
++			seen[p] = true
++		}
++		for _, line := range strings.Split(string(extra), "\n") {
++			line = strings.TrimSpace(line)
++			if line != "" && !seen[line] {
++				seen[line] = true
++				androidBps = append(androidBps, line)
++			}
++		}
++	}
++
++	// [local recovery build] Drop paths with a prefix listed in
++	// .module_paths/exclude_Android.bp.list. Used for modules in un-pruned
++	// directories whose dependencies live in pruned HAL directories.
++	if excl, err := ioutil.ReadFile(filepath.Join(config.FileListDir(), "exclude_Android.bp.list")); err == nil {
++		var prefixes []string
++		for _, line := range strings.Split(string(excl), "\n") {
++			line = strings.TrimSpace(line)
++			if line != "" {
++				prefixes = append(prefixes, line)
++			}
++		}
++		filtered := androidBps[:0]
++		for _, p := range androidBps {
++			drop := false
++			for _, pre := range prefixes {
++				if strings.HasPrefix(p, pre) {
++					drop = true
++					break
++				}
++			}
++			if !drop {
++				filtered = append(filtered, p)
++			}
++		}
++		androidBps = filtered
++	}
+ 	if len(androidBps) == 0 {
+ 		ctx.Fatalf("No Android.bp found")
+ 	}

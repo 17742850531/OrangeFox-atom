@@ -1,0 +1,18 @@
+diff --git a/libunwindstack/Android.bp b/libunwindstack/Android.bp
+index 0651872..139ee98 100644
+--- a/libunwindstack/Android.bp
++++ b/libunwindstack/Android.bp
+@@ -146,6 +146,13 @@ cc_library {
+     runtime_libs: ["libdexfile"], // libdexfile_support dependency
+ 
+     target: {
++        // OrangeFox atom: art/ 已裁剪（没有 libdexfile/libdexfile_support），android 变体也关闭 DEX 支持
++        android: {
++            cflags: ["-UDEXFILE_SUPPORT"],
++            exclude_srcs: ["DexFile.cpp"],
++            exclude_static_libs: ["libdexfile_support"],
++            exclude_runtime_libs: ["libdexfile"],
++        },
+         vendor: {
+             cflags: ["-UDEXFILE_SUPPORT"],
+             exclude_srcs: ["DexFile.cpp"],

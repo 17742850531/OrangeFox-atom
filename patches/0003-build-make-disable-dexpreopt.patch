@@ -1,5 +1,5 @@
 diff --git a/core/config.mk b/core/config.mk
-index 2b0ae12..081f56d 100644
+index 2b0ae12..081f56b 100644
 --- a/core/config.mk
 +++ b/core/config.mk
 @@ -450,7 +450,8 @@ endif
