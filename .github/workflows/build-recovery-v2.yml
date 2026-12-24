@@ -1,12 +1,15 @@
 name: Build OrangeFox Recovery v2 (atom)
 
-# v2：走 scripts/ci_build.sh 全流程（自包含，带 0010 libunwindstack patch 与 finder-prune 列表）
+# v2.1：走 scripts/ci_build.sh 全流程；失败时脚本会把 build.log 末尾推到 ci-last-error.log
 on:
   workflow_dispatch:
   push:
     paths:
       - 'scripts/ci_build.sh'
       - '.github/workflows/build-recovery-v2.yml'
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -16,6 +19,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build via scripts/ci_build.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           bash scripts/ci_build.sh 2>&1 | tee build.log

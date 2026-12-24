@@ -1,45 +1,66 @@
 #!/bin/bash
-# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2）
+# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.1）
 # 依赖仓库中已有的 patches/* 与 files/packages/modules/DnsResolver/Android.bp
-set -uo pipefail
+# 失败时把 build.log 末尾 150 行推到仓库的 ci-last-error.log（用 GH_TOKEN），方便看不到 Actions 日志时定位
+set -euo pipefail
 B="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="${SRC:-$PWD/src}"
 OUT="${OUT:-$PWD/out}"
+LOG="$B/build.log"
 export DEBIAN_FRONTEND=noninteractive
 step(){ echo; echo "========== $* =========="; }
 
+on_exit(){
+  rc=$?
+  if [ $rc -ne 0 ] && [ -n "${GH_TOKEN:-}" ]; then
+    { echo "ci_build.sh exit=$rc"; echo "--- last 150 lines of build.log ---"; tail -n 150 "$LOG" 2>/dev/null || true; } > "$B/ci-last-error.log"
+    ( cd "$B"
+      git add -f ci-last-error.log
+      git -c user.email=ci@local -c user.name=ci commit -q -m "ci: record failure log (rc=$rc)" || true
+      git push -q "https://x-access-token:${GH_TOKEN}@github.com/17742850531/OrangeFox-atom.git" HEAD:main || true
+    )
+  fi
+  exit $rc
+}
+trap on_exit EXIT
+
 step "0 free disk + install deps"
 sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost 2>/dev/null || true
-sudo apt-get update -qq || exit 1
+sudo apt-get update -qq
 sudo apt-get install -y -qq git-core gnupg flex bison build-essential zip curl zlib1g-dev \
   gcc-multilib g++-multilib libc6-dev-i386 lib32ncurses5-dev x11proto-core-dev libx11-dev \
   lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip fontconfig python2 python3 \
-  python-is-python3 rsync bc cpio kmod libssl-dev || exit 1
+  python-is-python3 rsync bc cpio kmod libssl-dev
 
 step "1 repo + go1.19 -> /home/user/go1.19"
 mkdir -p "$HOME/bin"
 if [ ! -x "$HOME/bin/repo" ]; then curl -sSL https://storage.googleapis.com/git-repo-downloads/repo > "$HOME/bin/repo"; chmod +x "$HOME/bin/repo"; fi
 export PATH="$HOME/bin:$PATH"
 if [ ! -d /home/user/go1.19 ]; then
-  curl -sSL https://go.dev/dl/go1.19.13.linux-amd64.tar.gz -o /tmp/go.tgz || exit 1
-  sudo mkdir -p /home/user && sudo tar -C /home/user -xzf /tmp/go.tgz && sudo mv /home/user/go /home/user/go1.19 || exit 1
+  curl -sSL https://go.dev/dl/go1.19.13.linux-amd64.tar.gz -o /tmp/go.tgz
+  sudo mkdir -p /home/user && sudo tar -C /home/user -xzf /tmp/go.tgz && sudo mv /home/user/go /home/user/go1.19
 fi
 
 step "2 repo init + sync (minimal-manifest-twrp twrp-12.1)"
 git config --global user.email builder@local; git config --global user.name builder
-mkdir -p "$SRC"; cd "$SRC" || exit 1
+mkdir -p "$SRC"; cd "$SRC"
 if [ ! -d .repo ]; then
-  repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1 --depth=1 || exit 1
-  repo sync -c -j4 || exit 1
+  repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1 --depth=1
+  repo sync -c -j4
 fi
 
-step "3 OrangeFox recovery (fox_12.1) + atom device tree"
+step "3 OrangeFox recovery (fox_12.1 @0adbed89) + atom device tree @ee817a2"
 if ! git -C bootable/recovery remote -v 2>/dev/null | grep -q OrangeFox; then
   rm -rf bootable/recovery
-  git clone -b fox_12.1 https://gitlab.com/OrangeFox/bootable/Recovery.git bootable/recovery || exit 1
+  git clone -b fox_12.1 https://gitlab.com/OrangeFox/bootable/Recovery.git bootable/recovery
   git -C bootable/recovery checkout 0adbed89 || true
 fi
-[ -d device/xiaomi/atom ] || git clone https://github.com/HuaZoffice/OFRP-device_xiaomi_atom device/xiaomi/atom || exit 1
+if [ ! -d device/xiaomi/atom ]; then
+  git clone https://github.com/HuaZoffice/OFRP-device_xiaomi_atom device/xiaomi/atom
+  git -C device/xiaomi/atom checkout ee817a2 || true
+else
+  git -C device/xiaomi/atom checkout ee817a2 || true
+fi
 
 step "4 apply patches"
 apply(){ echo "-- apply: $1  $2"; git -C "$1" apply "$2" || { echo "APPLY FAILED: $1 $2"; exit 1; }; }
@@ -56,12 +77,12 @@ apply system/unwinding         "$B/patches/0010-system-unwinding-libunwindstack-
 
 step "5 DnsResolver stub + GOMEMLIMIT + .find-ignore pruning + module_paths lists"
 cp packages/modules/DnsResolver/Android.bp /tmp/DnsResolver-Android.bp.orig 2>/dev/null || true
-cp "$B/files/packages/modules/DnsResolver/Android.bp" packages/modules/DnsResolver/Android.bp || exit 1
+cp "$B/files/packages/modules/DnsResolver/Android.bp" packages/modules/DnsResolver/Android.bp
 sed -i 's/GOMEMLIMIT=1900MiB/GOMEMLIMIT=12GiB/' build/blueprint/bootstrap/bootstrap.go || true
-[ -f "$B/patches/finder-prune-files.txt" ] || { echo "missing patches/finder-prune-files.txt"; exit 1; }
+[ -f "$B/patches/finder-prune-files.txt" ]
 while read -r p; do [ -z "$p" ] && continue; mkdir -p "$(dirname "$p")"; touch "$p"; done < "$B/patches/finder-prune-files.txt"
 mkdir -p "$OUT/.module_paths"
-cp "$B/patches/extra_Android.bp.list" "$B/patches/exclude_Android.bp.list" "$OUT/.module_paths/" || exit 1
+cp "$B/patches/extra_Android.bp.list" "$B/patches/exclude_Android.bp.list" "$OUT/.module_paths/"
 
 step "6 build (soong_ui --all-modules ... adbd recoveryimage)"
 export LC_ALL=C ALLOW_MISSING_DEPENDENCIES=true
