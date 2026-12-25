@@ -1,5 +1,5 @@
 #!/bin/bash
-# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.3）
+# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.4）
 # 依赖仓库中已有的 patches/* 与 files/packages/modules/DnsResolver/Android.bp
 # 失败时把 build.log 末尾 150 行推到仓库的 ci-last-error.log（用 GH_TOKEN），方便看不到 Actions 日志时定位
 set -euo pipefail
@@ -13,6 +13,7 @@ step(){ echo; echo "========== $* =========="; }
 on_exit(){
   rc=$?
   if [ $rc -ne 0 ] && [ -n "${GH_TOKEN:-}" ]; then
+    sleep 2
     { echo "ci_build.sh exit=$rc"; echo "--- last 150 lines of build.log ---"; tail -n 150 "$LOG" 2>/dev/null || true; } > "$B/ci-last-error.log"
     ( cd "$B"
       git add -f ci-last-error.log
@@ -29,8 +30,9 @@ sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcac
 sudo apt-get update -qq
 sudo apt-get install -y -qq git-core gnupg flex bison build-essential zip curl zlib1g-dev \
   gcc-multilib g++-multilib libc6-dev-i386 lib32ncurses5-dev x11proto-core-dev libx11-dev \
-  lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip fontconfig python2 python3 \
+  lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip fontconfig python3 \
   python-is-python3 rsync bc cpio kmod libssl-dev
+sudo apt-get install -y -qq python2 2>/dev/null || echo "python2 unavailable -> python3-patched generator scripts will be used"
 
 step "1 repo + go1.19 -> /home/user/go1.19"
 mkdir -p "$HOME/bin"
@@ -75,6 +77,15 @@ if [ -f external/e2fsprogs/version.h ]; then echo "-- skip 0008: external/e2fspr
 apply system/security/keystore2 "$B/patches/0009-system-security-keystore2-drop-missing-stats-libs.patch"
 apply system/unwinding         "$B/patches/0010-system-unwinding-libunwindstack-no-dexfile.patch"
 
+# ---- python3-ify py2 shebang helper scripts so the build does not depend on python2 ----
+python3_fix(){ f="$1"; [ -f "$f" ] || return 0;
+  if python3 -m lib2to3 -w -n "$f" >/dev/null 2>&1; then echo "-- 2to3 converted: $f"; fi
+  sed -i '1s|#!/usr/bin/env python2|#!/usr/bin/env python3|; 1s|#!/usr/bin/env python$|#!/usr/bin/env python3|' "$f"
+}
+python3_fix build/tools/fs_config/fs_config_generator.py
+sed -i 's|if Utils.in_any_range(aid, ranges):|if Utils.in_any_range(int(aid, 0), ranges):|' build/tools/fs_config/fs_config_generator.py
+python3_fix system/core/init/host_builtin_map.py
+
 step "5 DnsResolver stub + GOMEMLIMIT + .find-ignore pruning + module_paths lists"
 cp packages/modules/DnsResolver/Android.bp /tmp/DnsResolver-Android.bp.orig 2>/dev/null || true
 cp "$B/files/packages/modules/DnsResolver/Android.bp" packages/modules/DnsResolver/Android.bp
@@ -86,8 +97,11 @@ cp "$B/patches/extra_Android.bp.list" "$B/patches/exclude_Android.bp.list" "$OUT
 
 step "6 build (soong_ui --all-modules ... adbd recoveryimage)"
 export LC_ALL=C ALLOW_MISSING_DEPENDENCIES=true
-source build/envsetup.sh >/dev/null 2>&1 || true
-source device/xiaomi/atom/vendorsetup.sh >/dev/null 2>&1 || true
+echo "--- source envsetup.sh (set +u: envsetup.sh references unset vars like TOP)"
+set +u
+source build/envsetup.sh
+source device/xiaomi/atom/vendorsetup.sh || true
+set -u
 export TARGET_PRODUCT=twrp_atom TARGET_BUILD_VARIANT=eng TARGET_BUILD_TYPE=release TARGET_BUILD_APPS= TARGET_PLATFORM_VERSION=
 export OUT_DIR="$OUT" ANDROID_BUILD_TOP="$PWD"
 build/soong/soong_ui.bash --build-mode --all-modules --dir="$PWD" --skip-soong-tests -j4 adbd recoveryimage
