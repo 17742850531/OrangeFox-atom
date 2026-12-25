@@ -1,152 +1,152 @@
 ci_build.sh exit=1
 --- last 150 lines of build.log ---
-Setting up libx32itm1 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up python2 (2.7.18-3) ...
-Setting up lib32gomp1 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up libx32asan6 (11.4.0-1ubuntu1~22.04.5) ...
-Setting up lib32gcc-s1 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up lib32stdc++6 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up libgcc-12-dev:amd64 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up lib32asan6 (11.4.0-1ubuntu1~22.04.5) ...
-Setting up libgcc-11-dev:amd64 (11.4.0-1ubuntu1~22.04.5) ...
-Setting up gcc-11 (11.4.0-1ubuntu1~22.04.5) ...
-Setting up lib32tinfo6 (6.3-2ubuntu0.4) ...
-Setting up lib32quadmath0 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up libc6-dev:amd64 (2.35-0ubuntu3.20) ...
-Setting up libgles-dev:amd64 (1.4.0-1) ...
-Setting up libx32stdc++6 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up libc6-dev-i386 (2.35-0ubuntu3.20) ...
-Setting up libx32ubsan1 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up libstdc++-12-dev:amd64 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up libgfortran-11-dev:amd64 (11.4.0-1ubuntu1~22.04.5) ...
-Setting up lib32ncurses6 (6.3-2ubuntu0.4) ...
-Setting up libobjc-11-dev:amd64 (11.4.0-1ubuntu1~22.04.5) ...
-Setting up libglvnd-dev:amd64 (1.4.0-1) ...
-Setting up libgfortran-12-dev:amd64 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up lib32ncursesw6 (6.3-2ubuntu0.4) ...
-Setting up lib32ubsan1 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up libc6-dev-x32 (2.35-0ubuntu3.20) ...
-Setting up libx32gcc-11-dev (11.4.0-1ubuntu1~22.04.5) ...
-Setting up gcc-12 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up lib32z1-dev (1:1.2.11.dfsg-2ubuntu9.2) ...
-Setting up gfortran-11 (11.4.0-1ubuntu1~22.04.5) ...
-Setting up libstdc++-11-dev:amd64 (11.4.0-1ubuntu1~22.04.5) ...
-Setting up libgl1-mesa-dev:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
-Setting up lib32gcc-11-dev (11.4.0-1ubuntu1~22.04.5) ...
-Setting up g++-12 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up lib32stdc++-11-dev (11.4.0-1ubuntu1~22.04.5) ...
-Setting up lib32ncurses-dev (6.3-2ubuntu0.4) ...
-Setting up g++-11 (11.4.0-1ubuntu1~22.04.5) ...
-Setting up gfortran-12 (12.3.0-1ubuntu1~22.04.5) ...
-Setting up libx32stdc++-11-dev (11.4.0-1ubuntu1~22.04.5) ...
-Setting up gcc-11-multilib (11.4.0-1ubuntu1~22.04.5) ...
-Setting up gcc-multilib (4:11.2.0-1ubuntu1) ...
-Setting up g++-11-multilib (11.4.0-1ubuntu1~22.04.5) ...
-Setting up g++-multilib (4:11.2.0-1ubuntu1) ...
-Processing triggers for mailcap (3.70+nmu1ubuntu1.22.04.1) ...
-Processing triggers for libc-bin (2.35-0ubuntu3.19) ...
-Processing triggers for man-db (2.10.2-1) ...
-Not building database; man-db/auto-update is not 'true'.
-
-Running kernel seems to be up-to-date.
-
-Services to be restarted:
- systemctl restart chrony.service
- systemctl restart containerd.service
- systemctl restart cron.service
- systemctl restart haveged.service
- systemctl restart hv-kvp-daemon.service
- systemctl restart irqbalance.service
- systemctl restart mono-xsp4.service
- systemctl restart multipathd.service
- systemctl restart packagekit.service
- systemctl restart php8.1-fpm.service
- systemctl restart polkit.service
- systemctl restart rsyslog.service
- systemctl restart serial-getty@ttyS0.service
- systemctl restart snapd.service
- systemctl restart ssh.service
- systemctl restart systemd-journald.service
- systemctl restart systemd-networkd.service
- systemctl restart systemd-resolved.service
- systemctl restart systemd-udevd.service
-
-Service restarts being deferred:
- /etc/needrestart/restart.d/dbus.service
- systemctl restart docker.service
- systemctl restart getty@tty1.service
- systemctl restart hosted-compute-agent.service
- systemctl restart networkd-dispatcher.service
- systemctl restart systemd-logind.service
- systemctl restart user@1001.service
- systemctl restart walinuxagent.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-
-========== 1 repo + go1.19 -> /home/user/go1.19 ==========
-
-========== 2 repo init + sync (minimal-manifest-twrp twrp-12.1) ==========
-
-repo has been initialized in /home/runner/work/OrangeFox-atom/OrangeFox-atom/src
-Finalizing sync state...
-repo sync has finished successfully.
-
-========== 3 OrangeFox recovery (fox_12.1 @0adbed89) + atom device tree @ee817a2 ==========
-Cloning into 'bootable/recovery'...
-Note: switching to '0adbed89'.
-
-You are in 'detached HEAD' state. You can look around, make experimental
-changes and commit them, and you can discard any commits you make in this
-state without impacting any branches by switching back to a branch.
-
-If you want to create a new branch to retain commits you create, you may
-do so (now or later) by using -c with the switch command. Example:
-
-  git switch -c <new-branch-name>
-
-Or undo this operation with:
-
-  git switch -
-
-Turn off this advice by setting config variable advice.detachedHead to false
-
-HEAD is now at 0adbed897 R12.0 squashed changes
-Cloning into 'device/xiaomi/atom'...
-Note: switching to 'ee817a2'.
-
-You are in 'detached HEAD' state. You can look around, make experimental
-changes and commit them, and you can discard any commits you make in this
-state without impacting any branches by switching back to a branch.
-
-If you want to create a new branch to retain commits you create, you may
-do so (now or later) by using -c with the switch command. Example:
-
-  git switch -c <new-branch-name>
-
-Or undo this operation with:
-
-  git switch -
-
-Turn off this advice by setting config variable advice.detachedHead to false
-
-HEAD is now at ee817a2 更新 README.md
-
-========== 4 apply patches ==========
--- apply: bootable/recovery  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0001-bootable-recovery-orangefox-release-r11.3.patch
--- apply: device/xiaomi/atom  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0002-device-xiaomi-atom-splash.patch
--- apply: build/make  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0003-build-make-disable-dexpreopt.patch
--- apply: build/soong  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0004-build-soong-local-build-tweaks.patch
--- apply: build/blueprint  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0005-build-blueprint-bootstrap-build-tweaks.patch
--- apply: external/icu  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0006-external-icu-apex-available-platform.patch
--- apply: build/make  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0007-build-make-tools-check-radio-versions-py3.patch
--- skip 0008: external/e2fsprogs/version.h already exists in this tree
--- apply: system/security/keystore2  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0009-system-security-keystore2-drop-missing-stats-libs.patch
--- apply: system/unwinding  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0010-system-unwinding-libunwindstack-no-dexfile.patch
-
-========== 5 DnsResolver stub + GOMEMLIMIT + .find-ignore pruning + module_paths lists ==========
-
-========== 6 build (soong_ui --all-modules ... adbd recoveryimage) ==========
+[ 99% 26521/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/pkill -> toybox
+[ 99% 26522/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/pidof -> toybox
+[ 99% 26523/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/printenv -> toybox
+[ 99% 26524/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/pmap -> toybox
+[ 99% 26525/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/printf -> toybox
+[ 99% 26526/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/ps -> toybox
+[ 99% 26527/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/pwd -> toybox
+[ 99% 26528/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/readelf -> toybox
+[ 99% 26529/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/readlink -> toybox
+[ 99% 26530/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/realpath -> toybox
+[ 99% 26531/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/renice -> toybox
+[ 99% 26532/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/rm -> toybox
+[ 99% 26533/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/restorecon -> toybox
+[ 99% 26534/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/rmdir -> toybox
+[ 99% 26535/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/rmmod -> toybox
+[ 99% 26536/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/rtcwake -> toybox
+[ 99% 26537/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/sed -> toybox
+[ 99% 26538/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/sendevent -> toybox
+[ 99% 26539/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/runcon -> toybox
+[ 99% 26540/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/seq -> toybox
+[ 99% 26541/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/setenforce -> toybox
+[ 99% 26542/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/setsid -> toybox
+[ 99% 26543/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/sha1sum -> toybox
+[ 99% 26544/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/sha224sum -> toybox
+[ 99% 26545/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/sha256sum -> toybox
+[ 99% 26546/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/sha384sum -> toybox
+[ 99% 26547/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/sha512sum -> toybox
+[ 99% 26548/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/sleep -> toybox
+[ 99% 26549/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/sort -> toybox
+[ 99% 26550/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/split -> toybox
+[ 99% 26551/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/stat -> toybox
+[ 99% 26552/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/strings -> toybox
+[ 99% 26553/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/stty -> toybox
+[ 99% 26554/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/swapoff -> toybox
+[ 99% 26555/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/swapon -> toybox
+[ 99% 26556/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/sync -> toybox
+[ 99% 26557/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/sysctl -> toybox
+[ 99% 26558/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/tac -> toybox
+[ 99% 26559/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/tail -> toybox
+[ 99% 26560/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/taskset -> toybox
+[ 99% 26561/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/tar -> toybox
+[ 99% 26562/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/test -> toybox
+[ 99% 26563/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/tee -> toybox
+[ 99% 26564/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/timeout -> toybox
+[ 99% 26565/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/time -> toybox
+[ 99% 26566/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/top -> toybox
+[ 99% 26567/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/touch -> toybox
+[ 99% 26568/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/tr -> toybox
+[ 99% 26569/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/true -> toybox
+[ 99% 26570/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/truncate -> toybox
+[ 99% 26571/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/ulimit -> toybox
+[ 99% 26572/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/tty -> toybox
+[ 99% 26573/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/uname -> toybox
+[ 99% 26574/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/umount -> toybox
+[ 99% 26575/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/unix2dos -> toybox
+[ 99% 26576/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/uniq -> toybox
+[ 99% 26577/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/unlink -> toybox
+[ 99% 26578/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/unshare -> toybox
+[ 99% 26579/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/uptime -> toybox
+[ 99% 26580/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/usleep -> toybox
+[ 99% 26581/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/uudecode -> toybox
+[ 99% 26582/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/uuencode -> toybox
+[ 99% 26583/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/uuidgen -> toybox
+[ 99% 26584/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/watch -> toybox
+[ 99% 26585/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/vmstat -> toybox
+[ 99% 26586/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/wc -> toybox
+[ 99% 26587/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/which -> toybox
+[ 99% 26588/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/whoami -> toybox
+[ 99% 26589/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/xargs -> toybox
+[ 99% 26590/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/yes -> toybox
+[ 99% 26591/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/xxd -> toybox
+[ 99% 26592/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/zcat -> toybox
+[ 99% 26593/26668] //external/e2fsprogs/misc:tune2fs strip tune2fs
+[ 99% 26594/26668] //frameworks/native/cmds/service:vndservice link vndservice
+[ 99% 26595/26668] Copy: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/symbols/vendor/bin/vndservice
+[ 99% 26596/26668] target Prebuilt: tune2fs (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/EXECUTABLES/tune2fs_intermediates/tune2fs)
+[ 99% 26597/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/bin/tune2fs
+[ 99% 26598/26668] //frameworks/native/cmds/service:vndservice strip vndservice
+[ 99% 26599/26668] target Prebuilt: vndservice (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/EXECUTABLES/vndservice_intermediates/vndservice)
+[ 99% 26600/26668] //frameworks/native/cmds/servicemanager:vndservicemanager link vndservicemanager
+[ 99% 26601/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/vendor/bin/vndservice
+[ 99% 26602/26668] Copy: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/symbols/vendor/bin/vndservicemanager
+[ 99% 26603/26668] Copy init script: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/vendor/etc/init/vndservicemanager.rc
+[ 99% 26604/26668] //frameworks/native/cmds/servicemanager:vndservicemanager strip vndservicemanager
+[ 99% 26605/26668] //system/vold:vold_prepare_subdirs link vold_prepare_subdirs
+[ 99% 26606/26668] target Prebuilt: vndservicemanager (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/EXECUTABLES/vndservicemanager_intermediates/vndservicemanager)
+[ 99% 26607/26668] Copy: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/symbols/system/bin/vold_prepare_subdirs
+[ 99% 26608/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/vendor/bin/vndservicemanager
+[ 99% 26609/26668] //system/core/watchdogd:watchdogd link watchdogd
+[ 99% 26610/26668] Copy: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/symbols/system/bin/watchdogd
+[ 99% 26611/26668] //system/core/watchdogd:watchdogd strip watchdogd
+[ 99% 26612/26668] //system/security/keystore2:libkeystore2 clippy src/lib.rs
+[ 99% 26613/26668] //system/vold:vold_prepare_subdirs strip vold_prepare_subdirs
+[ 99% 26614/26668] target Prebuilt: watchdogd (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/EXECUTABLES/watchdogd_intermediates/watchdogd)
+[ 99% 26615/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/bin/watchdogd
+[ 99% 26616/26668] target Prebuilt: vold_prepare_subdirs (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/EXECUTABLES/vold_prepare_subdirs_intermediates/vold_prepare_subdirs)
+[ 99% 26617/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/bin/vold_prepare_subdirs
+[ 99% 26618/26668] //system/core/watchdogd:watchdogd link watchdogd
+[ 99% 26619/26668] //system/libziparchive:ziptool link ziptool
+[ 99% 26620/26668] Copy: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/symbols/recovery/root/system/bin/watchdogd
+[ 99% 26621/26668] Copy: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/symbols/recovery/root/system/bin/ziptool
+[ 99% 26622/26668] //system/core/watchdogd:watchdogd strip watchdogd
+[ 99% 26623/26668] //system/libziparchive:ziptool strip ziptool
+[ 99% 26624/26668] target Prebuilt: watchdogd.recovery (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/EXECUTABLES/watchdogd.recovery_intermediates/watchdogd)
+[ 99% 26625/26668] target Prebuilt: ziptool.recovery (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/EXECUTABLES/ziptool.recovery_intermediates/ziptool)
+[ 99% 26626/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/watchdogd
+[ 99% 26627/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/ziptool
+[ 99% 26628/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/unzip -> ziptool
+[ 99% 26629/26668] //external/zopfli:zopflipng link zopflipng [linux_glibc]
+[ 99% 26630/26668] Symlink: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/zipinfo -> ziptool
+[ 99% 26631/26668] //external/zopfli:zopflipng install zopflipng [linux_glibc]
+[ 99% 26632/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/lib/libaosprecovery.so
+[ 99% 26633/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/lib64/libaosprecovery.so
+[ 99% 26634/26668] host Prebuilt: zopflipng (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/EXECUTABLES/zopflipng_intermediates/zopflipng)
+[ 99% 26635/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/bin/zopflipng
+[ 99% 26636/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/relink_libraries-timestamp
+[ 99% 26637/26668] generate api_fingerprint.txt
+[ 99% 26638/26668] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/PACKAGING/system_build_prop_intermediates/buildinfo.prop
+[ 99% 26639/26668] Building /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/build.prop
+[ 99% 26640/26668] Building /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/product/etc/build.prop
+[ 99% 26641/26668] Building /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/system_ext/etc/build.prop
+[ 99% 26642/26668] Building /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/vendor/build.prop
+[ 99% 26643/26668] //system/logging/logd:logd link logd
+[ 99% 26644/26668] Copy: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/symbols/system/bin/logd
+[ 99% 26645/26668] Building /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/vendor/odm/etc/build.prop
+[ 99% 26646/26668] Target recovery buildinfo: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/prop.default
+[ 99% 26647/26668] Building /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/ramdisk/system/etc/ramdisk/build.prop
+[ 99% 26648/26668] //system/logging/logd:logd strip logd
+[ 99% 26649/26668] target Prebuilt: logd (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/EXECUTABLES/logd_intermediates/logd)
+[ 99% 26650/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/bin/logd
+[ 99% 26651/26668] Installed file list: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/installed-files-ramdisk.txt
+[ 99% 26652/26668] Target ramdisk: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/ramdisk.img
+[ 99% 26653/26668] //system/security/keystore2:libkeystore2 rustc src/lib.rs
+[ 99% 26654/26668] //system/security/keystore2/legacykeystore:liblegacykeystore-rust clippy lib.rs
+[ 99% 26655/26668] //system/security/keystore2/legacykeystore:liblegacykeystore-rust rustc lib.rs
+[ 99% 26656/26668] //system/security/keystore2:keystore2 clippy src/keystore2_main.rs
+[ 99% 26657/26668] //system/security/keystore2:keystore2 rustc src/keystore2_main.rs
+[ 99% 26658/26668] Copy: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/symbols/system/bin/keystore2
+[ 99% 26659/26668] //system/security/keystore2:keystore2 strip keystore2
+[ 99% 26660/26668] target Prebuilt: keystore2 (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/EXECUTABLES/keystore2_intermediates/keystore2)
+[ 99% 26661/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/bin/keystore2
+[ 99% 26662/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/relink_binaries-timestamp
+[ 99% 26663/26668] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/recovery
+FAILED: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/recovery
+/bin/bash -c "(rm -f /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/recovery ) && (cp /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/EXECUTABLES/recovery_intermediates/recovery /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/recovery ) && (sed -i \"s/{themeversion}//\" /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/twres/splash.xml; sed -i \"s/{themeversion}//\" /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/twres/ui.xml )"
+sed: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/twres/splash.xml: No such file or directory
+sed: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/twres/ui.xml: No such file or directory
+[ 99% 26664/26668] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/ETC/recovery_text_res_intermediates/installing_text.png
+ninja: build stopped: subcommand failed.
+12:58:17 ninja failed with: exit status 1
