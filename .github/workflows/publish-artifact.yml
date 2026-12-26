@@ -1,0 +1,44 @@
+name: Publish existing CI artifact to Release (atom)
+
+# 一次性工具工作流：把已成功的历史 run artifact（run #6 = 51923240637, ci_build.sh v2.5, commit 73c84b7）
+# 下载后发布到公开 GitHub Release `ci-latest`，便于匿名下载 recovery.img / recovery.zip。
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-artifact.yml'
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download artifact from run 51923240637 (ci_build.sh v2.5, 73c84b7)
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 51923240637
+          github-token: ${{ github.token }}
+          path: art
+
+      - name: List downloaded files
+        run: find art -type f -exec ls -la {} \;
+
+      - name: Publish to ci-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p out
+          IMG=$(find art -type f -name 'recovery.img' | head -1)
+          ZIP=$(find art -type f -name 'recovery*.zip' | head -1)
+          echo "IMG=$IMG"
+          echo "ZIP=$ZIP"
+          if [ -n "$IMG" ]; then cp "$IMG" out/recovery.img; fi
+          if [ -n "$ZIP" ]; then cp "$ZIP" out/recovery.zip; fi
+          ls -la out
+          gh release view ci-latest >/dev/null 2>&1 || gh release create ci-latest --title "CI latest build (atom)" --notes "OrangeFox atom recovery - run 51923240637 (ci_build.sh v2.5, commit 73c84b7)"
+          if [ -f out/recovery.img ]; then gh release upload ci-latest out/recovery.img --clobber; fi
+          if [ -f out/recovery.zip ]; then gh release upload ci-latest out/recovery.zip --clobber; fi
+          gh release view ci-latest --json url,assets
