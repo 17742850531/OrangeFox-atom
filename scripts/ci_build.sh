@@ -1,5 +1,5 @@
 #!/bin/bash
-# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.4）
+# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.5）
 # 依赖仓库中已有的 patches/* 与 files/packages/modules/DnsResolver/Android.bp
 # 失败时把 build.log 末尾 150 行推到仓库的 ci-last-error.log（用 GH_TOKEN），方便看不到 Actions 日志时定位
 set -euo pipefail
@@ -104,10 +104,21 @@ source device/xiaomi/atom/vendorsetup.sh || true
 set -u
 export TARGET_PRODUCT=twrp_atom TARGET_BUILD_VARIANT=eng TARGET_BUILD_TYPE=release TARGET_BUILD_APPS= TARGET_PLATFORM_VERSION=
 export OUT_DIR="$OUT" ANDROID_BUILD_TOP="$PWD"
+# OrangeFox 的 twres 主题由 soong 分析阶段（libguitwrp_defaults.go copyThemeResources）写到 $OUT/recovery/root/twres，
+# 它读的是环境变量 OUT（正常 lunch 环境下 = $OUT_DIR/target/product/atom）。不设就会写到 /recovery/... 导致 sed twres/*.xml 失败。
+export OUT="$OUT_DIR/target/product/atom"
+TW="$OUT_DIR/target/product/atom/recovery/root/twres"
+mkdir -p "$TW/fonts" "$TW/languages"
+cp -rn bootable/recovery/gui/theme/common/fonts/. "$TW/fonts/" 2>/dev/null || true
+cp -rn bootable/recovery/gui/theme/common/languages/. "$TW/languages/" 2>/dev/null || true
+cp -rn bootable/recovery/gui/theme/extra-languages/fonts/. "$TW/fonts/" 2>/dev/null || true
+cp -rn bootable/recovery/gui/theme/extra-languages/languages/. "$TW/languages/" 2>/dev/null || true
+cp -rn bootable/recovery/gui/theme/portrait_hdpi/. "$TW/" 2>/dev/null || true
+ls -la "$TW" | head -20
 build/soong/soong_ui.bash --build-mode --all-modules --dir="$PWD" --skip-soong-tests -j4 adbd recoveryimage
 rc=$?
 echo "BUILD_EXIT=$rc"
 mkdir -p "$B/dist"
-cp "$OUT/target/product/atom/recovery.img" "$OUT/target/product/atom/recovery.zip" "$B/dist/" 2>/dev/null || true
+cp "$OUT_DIR/target/product/atom/recovery.img" "$OUT_DIR/target/product/atom/recovery.zip" "$B/dist/" 2>/dev/null || true
 ls -la "$B/dist" || true
 exit $rc
