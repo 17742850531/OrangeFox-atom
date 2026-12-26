@@ -1,6 +1,6 @@
 name: Build OrangeFox Recovery v2 (atom)
 
-# v2.2：patches 0001/0003/0004/0006/0010 同步为已验证版本后重跑（触发本次 run）
+# v2.7：新增「Package recovery.zip + 逐文件发布到 ci-latest Release」步骤（修复 v2.6 因缺 recovery.zip 导致 gh release upload 整体失败的问题）
 on:
   workflow_dispatch:
   push:
@@ -24,6 +24,31 @@ jobs:
         run: |
           set -o pipefail
           bash scripts/ci_build.sh 2>&1 | tee build.log
+
+      - name: Package recovery.zip and publish dist to GitHub Release (v2.7)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=17742850531/OrangeFox-atom
+          ls -la dist || true
+          if [ -f dist/recovery.img ] && [ ! -f dist/recovery.zip ] && [ -f src/vendor/recovery/installer/META-INF/com/google/android/update-binary ]; then
+            Z=$(mktemp -d)
+            mkdir -p "$Z/META-INF/com/google/android"
+            cp dist/recovery.img "$Z/recovery.img"
+            cp src/vendor/recovery/installer/META-INF/com/google/android/update-binary "$Z/META-INF/com/google/android/update-binary"
+            cp src/vendor/recovery/installer/META-INF/com/google/android/updater-script "$Z/META-INF/com/google/android/updater-script"
+            if [ -d src/vendor/recovery/installer/sdcard ]; then cp -a src/vendor/recovery/installer/sdcard "$Z/sdcard"; fi
+            if [ -f src/vendor/recovery/Files/INSTALL.txt ]; then cp src/vendor/recovery/Files/INSTALL.txt "$Z/INSTALL.txt"; fi
+            ( cd "$Z" && zip --exclude='*.git*' -r9 "$GITHUB_WORKSPACE/dist/recovery.zip" . >/dev/null )
+            rm -rf "$Z"
+          fi
+          ls -la dist || true
+          gh release view ci-latest -R "$R" >/dev/null 2>&1 || gh release create ci-latest -R "$R" --title "CI latest build (atom)" --notes "run ${{ github.run_id }} commit ${{ github.sha }}" >/dev/null 2>&1 || true
+          for f in dist/recovery.img dist/recovery.zip; do
+            if [ -f "$f" ]; then gh release upload ci-latest "$f" -R "$R" --clobber && echo "uploaded $f" || echo "upload $f failed"; else echo "missing $f"; fi
+          done
+          gh release view ci-latest -R "$R" --json url,assets || true
 
       - name: Upload artifacts
         if: always()
