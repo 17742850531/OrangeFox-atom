@@ -1,0 +1,13 @@
+diff --git a/Android.mk b/Android.mk
+index d35090d9..5e9edac6 100755
+--- a/Android.mk
++++ b/Android.mk
+@@ -592,7 +592,7 @@ ifeq ($(BOARD_HAS_NO_REAL_SDCARD),)
+     TWRP_REQUIRED_MODULES += sgdisk
+ endif
+ ifneq ($(TW_EXCLUDE_ENCRYPTED_BACKUPS), true)
+-    TWRP_REQUIRED_MODULES += openaes openaes_license
++    TWRP_REQUIRED_MODULES += openaes openaes_license libopenaes
+ endif
+ ifeq ($(TW_INCLUDE_FB2PNG), true)
+     TWRP_REQUIRED_MODULES += fb2png
