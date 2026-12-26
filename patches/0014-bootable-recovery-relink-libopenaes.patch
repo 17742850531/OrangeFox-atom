@@ -1,0 +1,14 @@
+diff --git a/prebuilt/Android.mk b/prebuilt/Android.mk
+index 4be29d8b..2b8e92c7 100755
+--- a/prebuilt/Android.mk
++++ b/prebuilt/Android.mk
+@@ -325,6 +325,9 @@ endif
+ ifneq ($(TW_DISABLE_TTF), true)
+     RECOVERY_LIBRARY_SOURCE_FILES += $(TARGET_OUT_SHARED_LIBRARIES)/libft2.so
+ endif
++ifneq ($(TW_EXCLUDE_ENCRYPTED_BACKUPS), true)
++    RECOVERY_LIBRARY_SOURCE_FILES += $(TARGET_OUT_SHARED_LIBRARIES)/libopenaes.so
++endif
+ ifneq ($(TW_RECOVERY_ADDITIONAL_RELINK_BINARY_FILES),)
+     RECOVERY_BINARY_SOURCE_FILES += $(TW_RECOVERY_ADDITIONAL_RELINK_BINARY_FILES)
+ endif
