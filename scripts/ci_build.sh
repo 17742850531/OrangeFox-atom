@@ -1,6 +1,7 @@
 #!/bin/bash
-# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.8）
+# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.9）
 # v2.8: 用 MIUI 13.0.8.0.SJHCNXM 官方 recovery_dtbo 覆盖 device tree 预置的旧 dtbo.img（见 step 4b）
+# v2.9: patch 0013 让 ramdisk 带上 libopenaes.so（openaes 才能跑）；recovery.zip 打包时替换 installer 占位符(TARGET_DEVICE=atom 等)
 # 依赖仓库中已有的 patches/* 与 files/packages/modules/DnsResolver/Android.bp
 # 失败时把 build.log 末尾 150 行推到仓库的 ci-last-error.log（用 GH_TOKEN），方便看不到 Actions 日志时定位
 # 成功时把 dist/recovery.img、dist/recovery.zip 上传到 GitHub Release (tag: ci-latest) 方便匿名下载
@@ -78,6 +79,7 @@ apply build/make               "$B/patches/0007-build-make-tools-check-radio-ver
 if [ -f external/e2fsprogs/version.h ]; then echo "-- skip 0008: external/e2fsprogs/version.h already exists in this tree"; else apply external/e2fsprogs "$B/patches/0008-external-e2fsprogs-add-version-h.patch"; fi
 apply system/security/keystore2 "$B/patches/0009-system-security-keystore2-drop-missing-stats-libs.patch"
 apply system/unwinding         "$B/patches/0010-system-unwinding-libunwindstack-no-dexfile.patch"
+apply bootable/recovery        "$B/patches/0013-bootable-recovery-bundle-libopenaes.patch"
 
 # ---- v2.8: 用 MIUI 13.0.8.0.SJHCNXM（atom 最新官方 Android 12 固件）的 recovery_dtbo 覆盖 device tree 预置的旧 dtbo.img ----
 # 固件对比发现：device/xiaomi/atom@ee817a2 自带 prebuilt/dtbo.img（87250B, md5 34f7c82e…）与 MIUI 13.0.8.0 官方 dtbo 不一致
@@ -138,24 +140,34 @@ mkdir -p "$B/dist"
 cp "$OUT_DIR/target/product/atom/recovery.img" "$OUT_DIR/target/product/atom/recovery.zip" "$B/dist/" 2>/dev/null || true
 ls -la "$B/dist" || true
 
-# ---- v2.7: 若构建未产出 recovery.zip，用 vendor/recovery/installer 模板 + dist/recovery.img 打包一个 OrangeFox 安装 zip ----
+# ---- v2.7/v2.9: 若构建未产出 recovery.zip，用 vendor/recovery/installer 模板 + dist/recovery.img 打包 OrangeFox 安装 zip ----
+# v2.9: 缺 vendor/recovery 时先 clone；并按 vendor/recovery/OrangeFox_A14.sh 的做法替换 update-binary 里的占位符
+#        （原始模板 TARGET_DEVICE="MAIN_DEVICE" → 刷机会 abort E3004: This package is for MAIN_DEVICE...）
 if [ -f "$B/dist/recovery.img" ] && [ ! -f "$B/dist/recovery.zip" ]; then
   step "7 package recovery.zip (OrangeFox installer)"
+  V="$SRC/vendor/recovery"
+  if [ ! -f "$V/installer/META-INF/com/google/android/update-binary" ]; then
+    git clone --depth 1 https://gitlab.com/OrangeFox/vendor/recovery.git "$V" || true
+  fi
   ZDIR="$B/.zipstage"
   rm -rf "$ZDIR"
   mkdir -p "$ZDIR/META-INF/com/google/android"
   cp "$B/dist/recovery.img" "$ZDIR/recovery.img"
-  V="$SRC/vendor/recovery"
   if [ -f "$V/installer/META-INF/com/google/android/update-binary" ]; then
     cp "$V/installer/META-INF/com/google/android/update-binary" "$ZDIR/META-INF/com/google/android/update-binary"
     cp "$V/installer/META-INF/com/google/android/updater-script" "$ZDIR/META-INF/com/google/android/updater-script"
     if [ -d "$V/installer/sdcard" ]; then cp -a "$V/installer/sdcard" "$ZDIR/sdcard"; fi
     if [ -f "$V/Files/INSTALL.txt" ]; then cp "$V/Files/INSTALL.txt" "$ZDIR/INSTALL.txt"; fi
+    UB="$ZDIR/META-INF/com/google/android/update-binary"
+    sed -i -e "s|^TARGET_DEVICE=.*|TARGET_DEVICE=\"atom\"|" "$UB"
+    sed -i -e "s|^TARGET_DEVICE_ALT=.*|TARGET_DEVICE_ALT=\"atom\"|" "$UB"
+    sed -i -e "s/RELEASE_VER/R11.3/" "$UB"
+    sed -i -e "s/TODAY/$(date -u '+%d %B %Y')/" "$UB"
+    sed -i -e "s|^FOX_PATCH_VBMETA_FLAG=.*|FOX_PATCH_VBMETA_FLAG=\"1\"|" "$UB"
+    grep -q '^TARGET_DEVICE="atom"' "$UB" || { echo "FATAL: update-binary TARGET_DEVICE patch failed"; exit 1; }
+    if grep -q 'MAIN_DEVICE\|RELEASE_VER' "$UB"; then echo "FATAL: update-binary placeholders left"; exit 1; fi
     ( cd "$ZDIR" && zip --exclude=*.git* -r9 "$B/dist/recovery.zip" . >/dev/null )
     echo "-- recovery.zip: $(ls -l "$B/dist/recovery.zip" 2>/dev/null || echo missing)"
-    if command -v java >/dev/null 2>&1 && [ -f "$V/signature/sign_zip.sh" ]; then
-      ( cd "$V/signature" && bash sign_zip.sh -z "$B/dist/recovery.zip" ) || echo "-- sign_zip failed (unsigned zip kept)"
-    fi
   else
     echo "-- vendor/recovery installer template not found in tree; skip recovery.zip"
   fi
