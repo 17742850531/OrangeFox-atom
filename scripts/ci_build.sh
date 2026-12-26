@@ -1,7 +1,8 @@
 #!/bin/bash
-# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.5）
+# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.6）
 # 依赖仓库中已有的 patches/* 与 files/packages/modules/DnsResolver/Android.bp
 # 失败时把 build.log 末尾 150 行推到仓库的 ci-last-error.log（用 GH_TOKEN），方便看不到 Actions 日志时定位
+# 成功时把 dist/recovery.img、dist/recovery.zip 上传到 GitHub Release (tag: ci-latest) 方便匿名下载
 set -euo pipefail
 B="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="${SRC:-$PWD/src}"
@@ -121,4 +122,13 @@ echo "BUILD_EXIT=$rc"
 mkdir -p "$B/dist"
 cp "$OUT_DIR/target/product/atom/recovery.img" "$OUT_DIR/target/product/atom/recovery.zip" "$B/dist/" 2>/dev/null || true
 ls -la "$B/dist" || true
+
+# 把产物发到 GitHub Release（公开可匿名下载），避免 Actions artifact 需要登录才能下
+if [ -f "$B/dist/recovery.img" ] && command -v gh >/dev/null 2>&1 && [ -n "${GH_TOKEN:-}" ]; then
+  ( cd "$B"
+    gh release view ci-latest >/dev/null 2>&1 || gh release create ci-latest --title "CI latest build (atom)" --notes "Automated OrangeFox atom recovery build $(date -u +%FT%TZ)" >/dev/null 2>&1 || true
+    gh release upload ci-latest dist/recovery.img dist/recovery.zip --clobber || echo "gh release upload failed"
+    gh release view ci-latest --json url,assets 2>/dev/null || true
+  )
+fi
 exit $rc
