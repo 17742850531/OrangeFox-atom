@@ -32,6 +32,9 @@ jobs:
         run: |
           R=17742850531/OrangeFox-atom
           ls -la dist || true
+          if [ ! -f src/vendor/recovery/installer/META-INF/com/google/android/update-binary ]; then
+            git clone --depth 1 https://gitlab.com/OrangeFox/vendor/recovery.git src/vendor/recovery || true
+          fi
           if [ -f dist/recovery.img ] && [ ! -f dist/recovery.zip ] && [ -f src/vendor/recovery/installer/META-INF/com/google/android/update-binary ]; then
             Z=$(mktemp -d)
             mkdir -p "$Z/META-INF/com/google/android"
