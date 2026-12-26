@@ -1,7 +1,9 @@
 #!/bin/bash
-# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.9）
+# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.10）
 # v2.8: 用 MIUI 13.0.8.0.SJHCNXM 官方 recovery_dtbo 覆盖 device tree 预置的旧 dtbo.img（见 step 4b）
 # v2.9: patch 0013 让 ramdisk 带上 libopenaes.so（openaes 才能跑）；recovery.zip 打包时替换 installer 占位符(TARGET_DEVICE=atom 等)
+# v2.10: v2.9 的 0013（TWRP_REQUIRED_MODULES）不足以把 libopenaes.so 放进 ramdisk——真正机制是 prebuilt/Android.mk 的
+#        RECOVERY_LIBRARY_SOURCE_FILES (relink_libraries 用 relink.sh 拷贝)；新增 0014 把 libopenaes.so 加入该列表
 # 依赖仓库中已有的 patches/* 与 files/packages/modules/DnsResolver/Android.bp
 # 失败时把 build.log 末尾 150 行推到仓库的 ci-last-error.log（用 GH_TOKEN），方便看不到 Actions 日志时定位
 # 成功时把 dist/recovery.img、dist/recovery.zip 上传到 GitHub Release (tag: ci-latest) 方便匿名下载
@@ -80,6 +82,7 @@ if [ -f external/e2fsprogs/version.h ]; then echo "-- skip 0008: external/e2fspr
 apply system/security/keystore2 "$B/patches/0009-system-security-keystore2-drop-missing-stats-libs.patch"
 apply system/unwinding         "$B/patches/0010-system-unwinding-libunwindstack-no-dexfile.patch"
 apply bootable/recovery        "$B/patches/0013-bootable-recovery-bundle-libopenaes.patch"
+apply bootable/recovery        "$B/patches/0014-bootable-recovery-relink-libopenaes.patch"
 
 # ---- v2.8: 用 MIUI 13.0.8.0.SJHCNXM（atom 最新官方 Android 12 固件）的 recovery_dtbo 覆盖 device tree 预置的旧 dtbo.img ----
 # 固件对比发现：device/xiaomi/atom@ee817a2 自带 prebuilt/dtbo.img（87250B, md5 34f7c82e…）与 MIUI 13.0.8.0 官方 dtbo 不一致
