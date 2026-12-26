@@ -1,5 +1,6 @@
 #!/bin/bash
-# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.6）
+# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.8）
+# v2.8: 用 MIUI 13.0.8.0.SJHCNXM 官方 recovery_dtbo 覆盖 device tree 预置的旧 dtbo.img（见 step 4b）
 # 依赖仓库中已有的 patches/* 与 files/packages/modules/DnsResolver/Android.bp
 # 失败时把 build.log 末尾 150 行推到仓库的 ci-last-error.log（用 GH_TOKEN），方便看不到 Actions 日志时定位
 # 成功时把 dist/recovery.img、dist/recovery.zip 上传到 GitHub Release (tag: ci-latest) 方便匿名下载
@@ -78,6 +79,20 @@ if [ -f external/e2fsprogs/version.h ]; then echo "-- skip 0008: external/e2fspr
 apply system/security/keystore2 "$B/patches/0009-system-security-keystore2-drop-missing-stats-libs.patch"
 apply system/unwinding         "$B/patches/0010-system-unwinding-libunwindstack-no-dexfile.patch"
 
+# ---- v2.8: 用 MIUI 13.0.8.0.SJHCNXM（atom 最新官方 Android 12 固件）的 recovery_dtbo 覆盖 device tree 预置的旧 dtbo.img ----
+# 固件对比发现：device/xiaomi/atom@ee817a2 自带 prebuilt/dtbo.img（87250B, md5 34f7c82e…）与 MIUI 13.0.8.0 官方 dtbo 不一致
+# （FDT 内容差异明显，疑来自 bomb/旧版），官方 recovery.img 内嵌的 recovery_dtbo = 官方 dtbo.img 去掉 MTK cert 尾部后的 83844B。
+# 这里直接用官方 recovery_dtbo（xz+base64 存于 files/device/xiaomi/atom/prebuilt/dtbo.img.xz.b64）。
+if [ -f "$B/files/device/xiaomi/atom/prebuilt/dtbo.img.xz.b64" ]; then
+  step "4b replace prebuilt dtbo.img with MIUI 13.0.8.0.SJHCNXM recovery_dtbo"
+  base64 -d "$B/files/device/xiaomi/atom/prebuilt/dtbo.img.xz.b64" | xz -d > device/xiaomi/atom/prebuilt/dtbo.img
+  echo "-- new prebuilt/dtbo.img: $(stat -c %s device/xiaomi/atom/prebuilt/dtbo.img) bytes"
+  md5sum device/xiaomi/atom/prebuilt/dtbo.img
+  [ "$(md5sum device/xiaomi/atom/prebuilt/dtbo.img | cut -d" " -f1)" = "7349dd02d36aa52c6b1a057f764ab5c9" ] || { echo "FATAL: dtbo.img md5 mismatch"; exit 1; }
+else
+  echo "-- WARN: files/device/xiaomi/atom/prebuilt/dtbo.img.xz.b64 missing; keep original prebuilt dtbo.img"
+fi
+
 # ---- python3-ify py2 shebang helper scripts so the build does not depend on python2 ----
 python3_fix(){ f="$1"; [ -f "$f" ] || return 0;
   if python3 -m lib2to3 -w -n "$f" >/dev/null 2>&1; then echo "-- 2to3 converted: $f"; fi
@@ -123,12 +138,39 @@ mkdir -p "$B/dist"
 cp "$OUT_DIR/target/product/atom/recovery.img" "$OUT_DIR/target/product/atom/recovery.zip" "$B/dist/" 2>/dev/null || true
 ls -la "$B/dist" || true
 
-# 把产物发到 GitHub Release（公开可匿名下载），避免 Actions artifact 需要登录才能下
+# ---- v2.7: 若构建未产出 recovery.zip，用 vendor/recovery/installer 模板 + dist/recovery.img 打包一个 OrangeFox 安装 zip ----
+if [ -f "$B/dist/recovery.img" ] && [ ! -f "$B/dist/recovery.zip" ]; then
+  step "7 package recovery.zip (OrangeFox installer)"
+  ZDIR="$B/.zipstage"
+  rm -rf "$ZDIR"
+  mkdir -p "$ZDIR/META-INF/com/google/android"
+  cp "$B/dist/recovery.img" "$ZDIR/recovery.img"
+  V="$SRC/vendor/recovery"
+  if [ -f "$V/installer/META-INF/com/google/android/update-binary" ]; then
+    cp "$V/installer/META-INF/com/google/android/update-binary" "$ZDIR/META-INF/com/google/android/update-binary"
+    cp "$V/installer/META-INF/com/google/android/updater-script" "$ZDIR/META-INF/com/google/android/updater-script"
+    if [ -d "$V/installer/sdcard" ]; then cp -a "$V/installer/sdcard" "$ZDIR/sdcard"; fi
+    if [ -f "$V/Files/INSTALL.txt" ]; then cp "$V/Files/INSTALL.txt" "$ZDIR/INSTALL.txt"; fi
+    ( cd "$ZDIR" && zip --exclude=*.git* -r9 "$B/dist/recovery.zip" . >/dev/null )
+    echo "-- recovery.zip: $(ls -l "$B/dist/recovery.zip" 2>/dev/null || echo missing)"
+    if command -v java >/dev/null 2>&1 && [ -f "$V/signature/sign_zip.sh" ]; then
+      ( cd "$V/signature" && bash sign_zip.sh -z "$B/dist/recovery.zip" ) || echo "-- sign_zip failed (unsigned zip kept)"
+    fi
+  else
+    echo "-- vendor/recovery installer template not found in tree; skip recovery.zip"
+  fi
+  rm -rf "$ZDIR"
+fi
+
+# 把产物发到 GitHub Release（公开可匿名下载），避免 Actions artifact 需要登录才能下（v2.7: 逐文件上传，缺哪个不拖累另一个）
 if [ -f "$B/dist/recovery.img" ] && command -v gh >/dev/null 2>&1 && [ -n "${GH_TOKEN:-}" ]; then
   ( cd "$B"
-    gh release view ci-latest >/dev/null 2>&1 || gh release create ci-latest --title "CI latest build (atom)" --notes "Automated OrangeFox atom recovery build $(date -u +%FT%TZ)" >/dev/null 2>&1 || true
-    gh release upload ci-latest dist/recovery.img dist/recovery.zip --clobber || echo "gh release upload failed"
-    gh release view ci-latest --json url,assets 2>/dev/null || true
+    R=17742850531/OrangeFox-atom
+    gh release view ci-latest -R "$R" >/dev/null 2>&1 || gh release create ci-latest -R "$R" --title "CI latest build (atom)" --notes "Automated OrangeFox atom recovery build $(date -u +%FT%TZ) run ${GITHUB_RUN_ID:-?} commit ${GITHUB_SHA:-?}" >/dev/null 2>&1 || true
+    for f in dist/recovery.img dist/recovery.zip; do
+      if [ -f "$f" ]; then gh release upload ci-latest "$f" -R "$R" --clobber || echo "-- upload $f failed"; else echo "-- skip $f (missing)"; fi
+    done
+    gh release view ci-latest -R "$R" --json url,assets 2>/dev/null || true
   )
 fi
 exit $rc
