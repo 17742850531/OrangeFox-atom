@@ -1,9 +1,10 @@
 #!/bin/bash
-# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.10）
+# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.11）
 # v2.8: 用 MIUI 13.0.8.0.SJHCNXM 官方 recovery_dtbo 覆盖 device tree 预置的旧 dtbo.img（见 step 4b）
 # v2.9: patch 0013 让 ramdisk 带上 libopenaes.so（openaes 才能跑）；recovery.zip 打包时替换 installer 占位符(TARGET_DEVICE=atom 等)
 # v2.10: v2.9 的 0013（TWRP_REQUIRED_MODULES）不足以把 libopenaes.so 放进 ramdisk——真正机制是 prebuilt/Android.mk 的
 #        RECOVERY_LIBRARY_SOURCE_FILES (relink_libraries 用 relink.sh 拷贝)；新增 0014 把 libopenaes.so 加入该列表
+# v2.11: 生成 /tmp/atom/fox_env.sh（= lunch->printconfig 的产物），让 OrangeFox vendor hook 真正拿到 FOX_*/OF_* 变量并注入 OrangeFox 运行期载荷
 # 依赖仓库中已有的 patches/* 与 files/packages/modules/DnsResolver/Android.bp
 # 失败时把 build.log 末尾 150 行推到仓库的 ci-last-error.log（用 GH_TOKEN），方便看不到 Actions 日志时定位
 # 成功时把 dist/recovery.img、dist/recovery.zip 上传到 GitHub Release (tag: ci-latest) 方便匿名下载
@@ -128,6 +129,18 @@ export OUT_DIR="$OUT" ANDROID_BUILD_TOP="$PWD"
 # OrangeFox 的 twres 主题由 soong 分析阶段（libguitwrp_defaults.go copyThemeResources）写到 $OUT/recovery/root/twres，
 # 它读的是环境变量 OUT（正常 lunch 环境下 = $OUT_DIR/target/product/atom）。不设就会写到 /recovery/... 导致 sed twres/*.xml 失败。
 export OUT="$OUT_DIR/target/product/atom"
+
+# [v2.11] OrangeFox vendor hook（vendor/recovery/OrangeFox_A12.sh -> OrangeFox_vendor.sh 统一脚本）从
+# /tmp/<device>/fox_env.sh 读入 FOX_*/OF_* 构建变量（正常由 lunch -> printconfig 里 `export > /tmp/$DEVICE/fox_env.sh`
+# 生成）。CI 不走 lunch，该文件此前不存在，hook 只打印 WARNING 就按空变量运行 -> ramdisk 缺 OrangeFox 运行期载荷
+# （/FFiles 附加组件、/sbin 工具集 ash/gnutar/lz4/zstd/aapt/mmgui/nano/zip、/system/bin/{xz,lzma,ash,fox}、
+#  system/etc/fox.cfg、bash.bashrc、twres/credits.txt、vibrator HAL 库等）。这里补上生成步骤。
+FOX_DEVICE_NAME="$(cut -d'_' -f2 <<<"$TARGET_PRODUCT")"
+mkdir -p "/tmp/$FOX_DEVICE_NAME"
+export > "/tmp/$FOX_DEVICE_NAME/fox_env.sh"
+echo "--- wrote /tmp/$FOX_DEVICE_NAME/fox_env.sh: $(wc -l < "/tmp/$FOX_DEVICE_NAME/fox_env.sh") lines, FOX/OF vars=$(grep -c 'FOX_\|OF_' "/tmp/$FOX_DEVICE_NAME/fox_env.sh" || true)"
+grep -q 'FOX_USE_XZ_UTILS' "/tmp/$FOX_DEVICE_NAME/fox_env.sh" && echo "--- fox_env.sh OK (FOX_USE_XZ_UTILS present)" || echo "--- WARNING: fox_env.sh missing FOX_* vars (vendorsetup.sh not sourced?)"
+
 TW="$OUT_DIR/target/product/atom/recovery/root/twres"
 mkdir -p "$TW/fonts" "$TW/languages"
 cp -rn bootable/recovery/gui/theme/common/fonts/. "$TW/fonts/" 2>/dev/null || true
