@@ -1,10 +1,12 @@
 #!/bin/bash
-# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.12）
+# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.13）
 # v2.8: 用 MIUI 13.0.8.0.SJHCNXM 官方 recovery_dtbo 覆盖 device tree 预置的旧 dtbo.img（见 step 4b）
 # v2.9: patch 0013 让 ramdisk 带上 libopenaes.so（openaes 才能跑）；recovery.zip 打包时替换 installer 占位符(TARGET_DEVICE=atom 等)
 # v2.10: v2.9 的 0013（TWRP_REQUIRED_MODULES）不足以把 libopenaes.so 放进 ramdisk——真正机制是 prebuilt/Android.mk 的
 #        RECOVERY_LIBRARY_SOURCE_FILES (relink_libraries 用 relink.sh 拷贝)；新增 0014 把 libopenaes.so 加入该列表
-# v2.12: run#13 证明只补 fox_env.sh 不够（ramdisk 仍 3902 条、无 FFiles）——build 前先 clone vendor/recovery 并把 hook 相关诊断写进仓库 ci-diag.log
+# v2.13: 真正根因——仓库里的 patch 0003 只含 build/make/core/config.mk（设了 FOX_VENDOR），却漏了 core/Makefile 里的
+#        OrangeFox hook 调用（Fox_Before/After_Recovery_Image），导致 CI 从未调用 vendor hook；新增 patch 0015 并在 step 4 apply
+# v2.12: build 前先 clone vendor/recovery（hook 脚本本体+载荷源）；每轮把 hook 相关诊断写进仓库 ci-diag.log
 # v2.11: 生成 /tmp/atom/fox_env.sh（= lunch->printconfig 的产物），让 OrangeFox vendor hook 真正拿到 FOX_*/OF_* 变量并注入 OrangeFox 运行期载荷
 # 依赖仓库中已有的 patches/* 与 files/packages/modules/DnsResolver/Android.bp
 # 失败时把 build.log 末尾 150 行推到仓库的 ci-last-error.log（用 GH_TOKEN），方便看不到 Actions 日志时定位
@@ -74,7 +76,7 @@ fi
 # [v2.12] 在 build 之前就把 vendor/recovery 备齐：build/make 的 OrangeFox hook
 #   $(BASH) vendor/recovery/OrangeFox_A12.sh FOX_VENDOR_CMD="Fox_Before_Recovery_Image" ...
 # 在生成 recovery ramdisk 时执行，脚本要从 vendor/recovery/{FoxExtras,FoxFiles,prebuilt/arm64} 拷贝载荷；
-# 之前只有 step 7（build 之后）才 clone，build 期间 vendor/recovery 不存在 -> hook 无从执行（run#13 已证实 ramdisk 无变化）。
+# 之前只有 step 7（build 之后）才 clone。
 if [ ! -d vendor/recovery ]; then
   for i in 1 2 3; do
     git clone --depth 1 https://gitlab.com/OrangeFox/vendor/recovery.git vendor/recovery && break || { echo "-- vendor/recovery clone failed (try $i), retry in 15s"; sleep 15; }
@@ -97,6 +99,8 @@ apply system/security/keystore2 "$B/patches/0009-system-security-keystore2-drop-
 apply system/unwinding         "$B/patches/0010-system-unwinding-libunwindstack-no-dexfile.patch"
 apply bootable/recovery        "$B/patches/0013-bootable-recovery-bundle-libopenaes.patch"
 apply bootable/recovery        "$B/patches/0014-bootable-recovery-relink-libopenaes.patch"
+apply build/make               "$B/patches/0015-build-make-orangefox-vendor-hook.patch"
+grep -n 'FOX_VENDOR' build/make/core/Makefile | head -8 || true
 
 # ---- v2.8: 用 MIUI 13.0.8.0.SJHCNXM（atom 最新官方 Android 12 固件）的 recovery_dtbo 覆盖 device tree 预置的旧 dtbo.img ----
 # 固件对比发现：device/xiaomi/atom@ee817a2 自带 prebuilt/dtbo.img（87250B, md5 34f7c82e…）与 MIUI 13.0.8.0 官方 dtbo 不一致
@@ -143,11 +147,7 @@ export OUT_DIR="$OUT" ANDROID_BUILD_TOP="$PWD"
 # 它读的是环境变量 OUT（正常 lunch 环境下 = $OUT_DIR/target/product/atom）。不设就会写到 /recovery/... 导致 sed twres/*.xml 失败。
 export OUT="$OUT_DIR/target/product/atom"
 
-# [v2.11] OrangeFox vendor hook（vendor/recovery/OrangeFox_A12.sh -> OrangeFox_vendor.sh 统一脚本）从
-# /tmp/<device>/fox_env.sh 读入 FOX_*/OF_* 构建变量（正常由 lunch -> printconfig 里 `export > /tmp/$DEVICE/fox_env.sh`
-# 生成）。CI 不走 lunch，该文件此前不存在，hook 只打印 WARNING 就按空变量运行 -> ramdisk 缺 OrangeFox 运行期载荷
-# （/FFiles 附加组件、/sbin 工具集 ash/gnutar/lz4/zstd/aapt/mmgui/nano/zip、/system/bin/{xz,lzma,ash,fox}、
-#  system/etc/fox.cfg、bash.bashrc、twres/credits.txt、vibrator HAL 库等）。这里补上生成步骤。
+# [v2.11] OrangeFox vendor hook 从 /tmp/<device>/fox_env.sh 读入 FOX_*/OF_* 构建变量（正常由 lunch -> printconfig 生成）。
 FOX_DEVICE_NAME="$(cut -d'_' -f2 <<<"$TARGET_PRODUCT")"
 mkdir -p "/tmp/$FOX_DEVICE_NAME"
 export > "/tmp/$FOX_DEVICE_NAME/fox_env.sh"
@@ -169,19 +169,19 @@ mkdir -p "$B/dist"
 cp "$OUT_DIR/target/product/atom/recovery.img" "$OUT_DIR/target/product/atom/recovery.zip" "$B/dist/" 2>/dev/null || true
 ls -la "$B/dist" || true
 
-# [v2.12] 诊断：构建日志里与 OrangeFox hook/fox_env 相关的行 + recovery root 概况写到仓库 ci-diag.log（成功也会推送），
-# 这样即使看不到 Actions 日志也能判断 hook 到底有没有跑、跑了拿到什么变量。只推 ci-diag.log 不触发 workflow（paths 只监听 ci_build.sh / workflow 文件）。
+# [v2.12] 诊断：构建日志里与 OrangeFox hook/fox_env 相关的行 + recovery root 概况写到仓库 ci-diag.log（成功也会推送）。
 {
   echo "run=${GITHUB_RUN_ID:-?} sha=${GITHUB_SHA:-?} rc=$rc"
   echo "--- env NOT_ORANGEFOX ---"; (env | grep -E '^NOT_ORANGEFOX=' || echo "(unset)") 2>&1
   echo "--- env FOX_/OF_ ---"; (env | grep -E '^(FOX_|OF_)' | cut -c1-160 | sort | head -60) 2>&1
   echo "--- /tmp fox_env ---"; ls -la /tmp/atom/fox_env.sh 2>&1 || true; grep -cE 'declare -x (FOX_|OF_)' /tmp/atom/fox_env.sh 2>/dev/null || true
-  echo "--- vendor/recovery ---"; ls -la vendor/recovery 2>&1 | head -40 || true
+  echo "--- vendor/recovery ---"; (git -C vendor/recovery log -1 --format='%H %ad %s' 2>&1 | head -2); ls -la vendor/recovery 2>&1 | head -30 || true
   echo "--- hook refs in build/make ---"; (grep -n 'FOX_VENDOR\|OrangeFox_A' build/make/core/config.mk build/make/core/Makefile 2>&1 | head -20) || true
-  echo "--- build.log: OrangeFox / fox_env / hook lines ---"; (grep -nE 'OrangeFox|fox_env|Fox_Before|Fox_After|FOX_VENDOR|WARNING: /tmp|Fatal ERROR|Aborting|prebuilt/arm64|FFiles|magiskboot' "$LOG" 2>/dev/null | cut -c1-220 | head -160) || true
+  echo "--- build.log: hook/OrangeFox messages ---"; (grep -nE 'Building OrangeFox|Fox_Before|Fox_After|fox_env|FOX_VENDOR|WARNING: /tmp|Fatal ERROR|Aborting|\-\- .*(arm64|FFiles|magiskboot|credits|fox\.cfg)|OrangeFox version|Set up|Setting up environment' "$LOG" 2>/dev/null | cut -c1-220 | head -120) || true
   echo "--- build.log tail ---"; tail -n 15 "$LOG" 2>/dev/null || true
   echo "--- recovery root top-level ---"; ls "$OUT_DIR/target/product/atom/recovery/root" 2>&1 | head -80 || true
   echo "--- recovery root entry count ---"; find "$OUT_DIR/target/product/atom/recovery/root" 2>/dev/null | wc -l || true
+  echo "--- recovery root twres ---"; ls "$OUT_DIR/target/product/atom/recovery/root/twres" 2>&1 | head -40 || true
 } > "$B/ci-diag.log" 2>&1 || true
 if [ -n "${GH_TOKEN:-}" ]; then
   ( cd "$B"
@@ -192,8 +192,6 @@ if [ -n "${GH_TOKEN:-}" ]; then
 fi
 
 # ---- v2.7/v2.9: 若构建未产出 recovery.zip，用 vendor/recovery/installer 模板 + dist/recovery.img 打包 OrangeFox 安装 zip ----
-# v2.9: 缺 vendor/recovery 时先 clone；并按 vendor/recovery/OrangeFox_A14.sh 的做法替换 update-binary 里的占位符
-#        （原始模板 TARGET_DEVICE="MAIN_DEVICE" → 刷机会 abort E3004: This package is for MAIN_DEVICE...）
 if [ -f "$B/dist/recovery.img" ] && [ ! -f "$B/dist/recovery.zip" ]; then
   step "7 package recovery.zip (OrangeFox installer)"
   V="$SRC/vendor/recovery"
