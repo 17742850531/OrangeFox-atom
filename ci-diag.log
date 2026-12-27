@@ -1,4 +1,4 @@
-run=52140913001 sha=9d6e8de5a850e356ad7ae6c3c9aeaa4ec9c414e4 rc=0
+run=52145990105 sha=0296f91c06a1e37261100b9435760770a6a2d7e3 rc=0
 --- env NOT_ORANGEFOX ---
 (unset)
 --- env FOX_/OF_ ---
@@ -49,211 +49,69 @@ OF_SUPPORT_VBMETA_AVB2_PATCHING=1
 OF_UNBIND_SDCARD_F2FS=1
 OF_USE_GREEN_LED=0
 --- /tmp fox_env ---
--rw-r--r-- 1 runner runner 9540 Dec 27 16:59 /tmp/atom/fox_env.sh
+-rw-r--r-- 1 runner runner 9540 Dec 27 17:42 /tmp/atom/fox_env.sh
 46
 --- vendor/recovery ---
+b901ba936f5f6e10ed95c17c9c4ae549f92b49de Sat Dec 26 18:38:05 2026 +0100 Merge branch 'main' into 'main'
 total 132
-drwxr-xr-x 12 runner runner  4096 Dec 27 16:59 .
-drwxr-xr-x  5 runner runner  4096 Dec 27 16:59 ..
-drwxr-xr-x  7 runner runner  4096 Dec 27 16:59 .git
--rw-r--r--  1 runner runner    84 Dec 27 16:59 .gitmodules
-drwxr-xr-x  4 runner runner  4096 Dec 27 16:59 Files
-drwxr-xr-x  4 runner runner  4096 Dec 27 16:59 FoxExtras
-drwxr-xr-x  3 runner runner  4096 Dec 27 16:59 FoxFiles
-lrwxrwxrwx  1 runner runner    19 Dec 27 16:59 OrangeFox_A12.sh -> OrangeFox_vendor.sh
-lrwxrwxrwx  1 runner runner    19 Dec 27 16:59 OrangeFox_A14.sh -> OrangeFox_vendor.sh
-lrwxrwxrwx  1 runner runner    19 Dec 27 16:59 OrangeFox_A16.sh -> OrangeFox_vendor.sh
--rwxr-xr-x  1 runner runner 73661 Dec 27 16:59 OrangeFox_vendor.sh
--rw-r--r--  1 runner runner   135 Dec 27 16:59 README.md
-drwxr-xr-x  4 runner runner  4096 Dec 27 16:59 installer
--rw-r--r--  1 runner runner  2204 Dec 27 16:59 orangefox_soong_config.mk
-drwxr-xr-x  6 runner runner  4096 Dec 27 16:59 prebuilt
-drwxr-xr-x  2 runner runner  4096 Dec 27 16:59 security
-drwxr-xr-x  2 runner runner  4096 Dec 27 16:59 signature
-drwxr-xr-x  3 runner runner  4096 Dec 27 16:59 theme_installer
-drwxr-xr-x  2 runner runner  4096 Dec 27 16:59 tools
+drwxr-xr-x 12 runner runner  4096 Dec 27 17:42 .
+drwxr-xr-x  5 runner runner  4096 Dec 27 17:42 ..
+drwxr-xr-x  7 runner runner  4096 Dec 27 17:42 .git
+-rw-r--r--  1 runner runner    84 Dec 27 17:42 .gitmodules
+drwxr-xr-x  4 runner runner  4096 Dec 27 17:42 Files
+drwxr-xr-x  4 runner runner  4096 Dec 27 17:42 FoxExtras
+drwxr-xr-x  3 runner runner  4096 Dec 27 17:42 FoxFiles
+lrwxrwxrwx  1 runner runner    19 Dec 27 17:42 OrangeFox_A12.sh -> OrangeFox_vendor.sh
+lrwxrwxrwx  1 runner runner    19 Dec 27 17:42 OrangeFox_A14.sh -> OrangeFox_vendor.sh
+lrwxrwxrwx  1 runner runner    19 Dec 27 17:42 OrangeFox_A16.sh -> OrangeFox_vendor.sh
+-rwxr-xr-x  1 runner runner 73661 Dec 27 17:42 OrangeFox_vendor.sh
+-rw-r--r--  1 runner runner   135 Dec 27 17:42 README.md
+drwxr-xr-x  4 runner runner  4096 Dec 27 17:42 installer
+-rw-r--r--  1 runner runner  2204 Dec 27 17:42 orangefox_soong_config.mk
+drwxr-xr-x  6 runner runner  4096 Dec 27 17:42 prebuilt
+drwxr-xr-x  2 runner runner  4096 Dec 27 17:42 security
+drwxr-xr-x  2 runner runner  4096 Dec 27 17:42 signature
+drwxr-xr-x  3 runner runner  4096 Dec 27 17:42 theme_installer
+drwxr-xr-x  2 runner runner  4096 Dec 27 17:42 tools
 --- hook refs in build/make ---
 build/make/core/config.mk:614:  FOX_VENDOR :=
 build/make/core/config.mk:617:  FOX_VENDOR := vendor/recovery/OrangeFox_A12.sh
---- build.log: OrangeFox / fox_env / hook lines ---
-440:repo has been initialized in /home/runner/work/OrangeFox-atom/OrangeFox-atom/src
-444:========== 3 OrangeFox recovery (fox_12.1 @0adbed89) + atom device tree @ee817a2 ==========
-493:lrwxrwxrwx  1 runner runner    19 Dec 27 16:59 OrangeFox_A12.sh -> OrangeFox_vendor.sh
-494:lrwxrwxrwx  1 runner runner    19 Dec 27 16:59 OrangeFox_A14.sh -> OrangeFox_vendor.sh
-495:lrwxrwxrwx  1 runner runner    19 Dec 27 16:59 OrangeFox_A16.sh -> OrangeFox_vendor.sh
-496:-rwxr-xr-x  1 runner runner 73661 Dec 27 16:59 OrangeFox_vendor.sh
-505:-- OrangeFox_A12.sh:
-506:lrwxrwxrwx 1 runner runner 19 Dec 27 16:59 vendor/recovery/OrangeFox_A12.sh -> OrangeFox_vendor.sh
-509:-- apply: bootable/recovery  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0001-bootable-recovery-orangefox-release-r11.3.patch
-510:-- apply: device/xiaomi/atom  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0002-device-xiaomi-atom-splash.patch
-511:-- apply: build/make  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0003-build-make-disable-dexpreopt.patch
-512:-- apply: build/soong  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0004-build-soong-local-build-tweaks.patch
-513:-- apply: build/blueprint  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0005-build-blueprint-bootstrap-build-tweaks.patch
-514:-- apply: external/icu  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0006-external-icu-apex-available-platform.patch
-515:-- apply: build/make  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0007-build-make-tools-check-radio-versions-py3.patch
-517:-- apply: system/security/keystore2  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0009-system-security-keystore2-drop-missing-stats-libs.patch
-518:-- apply: system/unwinding  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0010-system-unwinding-libunwindstack-no-dexfile.patch
-519:-- apply: bootable/recovery  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0013-bootable-recovery-bundle-libopenaes.patch
-520:-- apply: bootable/recovery  /home/runner/work/OrangeFox-atom/OrangeFox-atom/patches/0014-bootable-recovery-relink-libopenaes.patch
-533:[96matom: 开始添加OrangeFox Vars...[m
-534:[96matom: 当你看到这个消息的时候，所有的OrangeFox Var已经添加完毕！[m
-535:[96matom: 开始添加OrangeFox Vars...[m
-536:[96matom: 当你看到这个消息的时候，所有的OrangeFox Var已经添加完毕！[m
-537:--- wrote /tmp/atom/fox_env.sh: 174 lines, FOX/OF vars=46
-538:--- fox_env.sh OK (FOX_USE_XZ_UTILS present)
-582:OUT_DIR=/home/runner/work/OrangeFox-atom/OrangeFox-atom/out
-584:[  1% 1/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/blueprint-deptools/pkg/github.com/google/blueprint/deptools.a
-585:[  3% 2/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/loadplugins/obj/loadplugins.a
-586:[  4% 3/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/blueprint-pathtools/pkg/github.com/google/blueprint/pathtools.a
-587:[  6% 4/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-cquery/pkg/android/soong/bazel/cquery.a
-588:[  7% 5/66] link /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/loadplugins/obj/a.out
-589:[  9% 6/66] cp /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/bin/loadplugins
-590:[ 10% 7/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/blueprint-parser/pkg/github.com/google/blueprint/parser.a
-591:[ 12% 8/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-remoteexec/pkg/android/soong/remoteexec.a
-592:[ 13% 9/66] create /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong_build/gen/plugin.go
-593:[ 15% 10/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-response/pkg/android/soong/response.a
-594:[ 16% 11/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/blueprint-proptools/pkg/github.com/google/blueprint/proptools.a
-595:[ 18% 12/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/golang-protobuf-proto/pkg/github.com/golang/protobuf/proto.a
-596:[ 19% 13/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/sbox_proto/pkg/android/soong/cmd/sbox/sbox_proto.a
-597:[ 21% 14/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-ui-metrics_proto/pkg/android/soong/ui/metrics/metrics_proto.a
-598:[ 22% 15/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/blueprint/pkg/github.com/google/blueprint.a
-599:[ 24% 16/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong/pkg/android/soong.a
-600:[ 25% 17/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-android-soongconfig/pkg/android/soong/android/soongconfig.a
-601:[ 27% 18/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/blueprint-bootstrap-bpdoc/pkg/github.com/google/blueprint/bootstrap/bpdoc.a
-602:[ 28% 19/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-bazel/pkg/android/soong/bazel.a
-603:[ 30% 20/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-shared/pkg/android/soong/shared.a
-604:[ 31% 21/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/blueprint-bootstrap/pkg/github.com/google/blueprint/bootstrap.a
-605:[ 33% 22/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-android/pkg/android/soong/android.a
-606:[ 34% 23/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-bloaty/pkg/android/soong/bloaty.a
-607:[ 36% 24/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/kernel-config-soong-rules/pkg/android/soong/kernel/configs.a
-608:[ 37% 25/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-etc/pkg/android/soong/etc.a
-609:[ 39% 26/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-dexpreopt/pkg/android/soong/dexpreopt.a
-610:[ 40% 27/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-icu/pkg/android/soong/icu.a
-611:[ 42% 28/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-java-config/pkg/android/soong/java/config.a
-612:[ 43% 29/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-genrule/pkg/android/soong/genrule.a
-613:[ 45% 30/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-cc-config/pkg/android/soong/cc/config.a
-614:[ 46% 31/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-phony/pkg/android/soong/phony.a
-615:[ 48% 32/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-tradefed/pkg/android/soong/tradefed.a
-616:[ 50% 33/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-fs_config/pkg/android/soong/fs_config.a
-617:[ 51% 34/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-ca-certificates/pkg/android/soong/system/ca-certificates.a
-618:[ 53% 35/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-libchrome/pkg/android/soong/external/libchrome.a
-619:[ 54% 36/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-rust-config/pkg/android/soong/rust/config.a
-620:[ 56% 37/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-twrp-generator/pkg/twrp/soong/generator.a
-621:[ 57% 38/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-xml/pkg/android/soong/xml.a
-622:[ 59% 39/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-python/pkg/android/soong/python.a
-623:[ 60% 40/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-cc/pkg/android/soong/cc.a
-624:[ 62% 41/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-clang-prebuilts/pkg/android/soong/prebuilts/clang/host/linux-x86/clangprebuilts.a
-625:[ 63% 42/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-kernel/pkg/android/soong/kernel.a
-626:[ 65% 43/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-bpf/pkg/android/soong/bpf.a
-627:[ 66% 44/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-libaosprecovery_defaults/pkg/bootable/recovery/libaosprecovery.a
-628:[ 68% 45/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-libguitwrp_defaults/pkg/bootable/recovery/gui.a
-629:[ 69% 46/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-libminuitwrp_defaults/pkg/bootable/recovery/minuitwrp.a
-630:[ 71% 47/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-linkerconfig/pkg/android/soong/linkerconfig.a
-631:[ 72% 48/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-sh/pkg/android/soong/sh.a
-632:[ 74% 49/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-filesystem/pkg/android/soong/filesystem.a
-633:[ 75% 50/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-bp2build/pkg/android/soong/bp2build.a
-634:[ 77% 51/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-vold_defaults/pkg/system/vold.a
-635:[ 78% 52/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-rust/pkg/android/soong/rust.a
-636:[ 80% 53/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-java/pkg/android/soong/java.a
-637:[ 81% 54/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
-638:[ 83% 55/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-sysprop/pkg/android/soong/sysprop.a
-639:[ 84% 56/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/xsdc-soong-rules/pkg/android/soong/xsdc.a
-640:[ 86% 57/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/hidl-soong-rules/pkg/android/soong/hidl.a
-641:[ 87% 58/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-selinux/pkg/android/soong/selinux.a
-642:[ 89% 59/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-apex/pkg/android/soong/apex.a
-643:[ 90% 60/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/gki-soong-rules/pkg/android/soong/gki.a
-644:[ 92% 61/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong-sdk/pkg/android/soong/sdk.a
-645:[ 93% 62/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/aidl-soong-rules/pkg/android/soong/aidl.a
-646:[ 95% 63/66] compile /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong_build/obj/soong_build.a
-647:[ 96% 64/66] link /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/soong_build/obj/a.out
-648:[ 98% 65/66] cp /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/bin/soong_build
-649:[100% 66/66] /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/.bootstrap/bin/soong_build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/build.ninja
-650:/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/build-twrp_atom-cleanspec.ninja is missing, regenerating...
-651:/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/build-twrp_atom.ninja is missing, regenerating...
-653:[ 59% 68/115] including /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/Android-twrp_atom.mk ...
-657:bootable/recovery/prebuilt/Android.mk:457: warning: vendor_hw:  bootable/recovery/prebuilt/relink.sh /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/vendor/bin/hw 
-703:[ 98% 113/115] including /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/soong/late-twrp_atom.mk ...
-706:/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/build-twrp_atom-package.ninja is missing, regenerating...
-711:[  0% 119/26675] target Prebuilt: libunwind (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/STATIC_LIBRARIES/libunwind_intermediates/libunwind.a)
-712:[  0% 120/26675] target Prebuilt: libclang_rt.ubsan_minimal-aarch64-android (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/STATIC_LIBRARIES/libclang_rt.ubsan_minimal-aarch64-android_inte
-713:[  0% 121/26675] Copy: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/symbols/system/lib64/libclang_rt.ubsan_standalone-aarch64-android.so
-714:[  0% 122/26675] Copy: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/symbols/recovery/root/system/bin/magiskboot
-715:[  0% 123/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/STATIC_LIBRARIES/libc++a
-716:[  0% 124/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/STATIC_LIBRARIES/li
-717:[  0% 125/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/STATIC_LIBRARIES/li
-718:[  0% 126/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/STATIC_LIBRARIES/libc++_
-719:[  0% 127/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/STATIC_LIBRARIES/li
-720:[  0% 128/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/lib64/libc++.so.meta_module
-721:[  0% 129/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/SHARED_LIBRARIES/li
-722:[  0% 130/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/SHARED_LIBRARIES/libc++_
-723:[  0% 131/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/lib64/libc++.so.
-724:[  0% 132/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj_arm/STATIC_LIBRARIE
-725:[  0% 133/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/libclang_rt.builtins-aarch64-android.meta_lic
-726:[  0% 134/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/lib/libc++.so.meta_module
-727:[  0% 135/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj32/SHARED_LIBRARIES/libc+
-728:[  0% 136/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/lib/libc++.so.me
-729:[  0% 137/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj_arm/SHARED_LIBRARIE
-730:[  0% 138/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/libclang_rt.builtins-arm-android_32.meta_lic
-731:[  0% 139/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj32/STATIC_LIBRARIES/libc+
-732:[  0% 140/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj_arm/STATIC_LIBRARIE
-733:[  0% 141/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj32/STATIC_LIBRARIES/libc+
-734:[  0% 142/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/STATIC_LIBRARIES/fmtlib_
-735:[  0% 143/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj_arm/STATIC_LIBRARIE
-736:[  0% 144/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/STATIC_LIBRARIES/li
-737:[  0% 145/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/STATIC_LIBRARIES/fm
-738:[  0% 146/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/libc++abi.meta_lic
-739:[  0% 147/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/HEADER_LIBRARIES/libbase
-740:[  0% 148/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/libc++abi_32.meta_lic
-741:[  0% 149/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/libc++demangle.meta_lic
-742:[  0% 150/26675] Notice file: external/libcxxabi/NOTICE -- /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/NOTICE_FILES/src/lib64/libc++abi.a.txt
-743:[  0% 151/26675] Notice file: external/libcxxabi/NOTICE -- /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/NOTICE_FILES/src/lib/libc++abi.a.txt
-744:[  0% 152/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/HEADER_LIBRARIES/li
-745:[  0% 153/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/lib64/libbase.so.meta_module
-746:[  0% 154/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/SHARED_LIBRARIES/libbase
-747:[  0% 155/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/libbase_headers.meta_lic
-748:[  0% 156/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/libc++_static.meta_lic
-749:[  0% 157/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/STATIC_LIBRARIES/libbase
-750:[  0% 158/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/libc++_static_32.meta_lic
-751:[  0% 159/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/SHARED_LIBRARIES/li
-752:[  0% 160/26675] Notice file: external/libcxx/NOTICE -- /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/NOTICE_FILES/src/lib64/libc++_static.a.txt
-753:[  0% 161/26675] Notice file: external/libcxx/NOTICE -- /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/NOTICE_FILES/src/lib/libc++_static.a.txt
-754:[  0% 162/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/STATIC_LIBRARIES/li
-755:[  0% 163/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/lib64/libbase.so
-756:[  0% 164/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/HEADER_LIBRARIES/libcuti
-757:[  0% 165/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/HEADER_LIBRARIES/li
-758:[  0% 166/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/libcutils_headers.meta_lic
-759:[  0% 167/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/libc++_32.meta_lic
-760:[  0% 168/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/libc++.meta_lic
-761:[  0% 169/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/HEADER_LIBRARIES/liblog_
-762:[  0% 170/26675] Notice file: external/libcxx/NOTICE -- /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/NOTICE_FILES/src/lib/libc++.so.txt
-763:[  0% 171/26675] Notice file: external/libcxx/NOTICE -- /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/NOTICE_FILES/src/lib64/libc++.so.txt
-764:[  0% 172/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/HEADER_LIBRARIES/li
-765:[  0% 173/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/lib64/liblog.so.meta_module
-766:[  0% 174/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/fmtlib.meta_lic
-767:[  0% 175/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/SHARED_LIBRARIES/liblog_
-768:[  0% 176/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/STATIC_LIBRARIES/liblog_
-769:[  0% 177/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/STATIC_LIBRARIES/li
-770:[  0% 178/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/SHARED_LIBRARIES/li
-771:[  0% 179/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/liblog_headers.meta_lic
-772:[  0% 180/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/gen/META/lic_intermediates/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/host/linux-x86/obj/HEADER_LIBRARIES/libback
-cut: write error: Broken pipe
+build/make/core/Makefile:1195:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
+build/make/core/Makefile:2282:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_Before_Recovery_Image" \
+build/make/core/Makefile:2405:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
+build/make/core/Makefile:2461:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
+--- build.log: hook/OrangeFox messages ---
+530:1195:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
+531:2282:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_Before_Recovery_Image" \
+532:2405:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
+533:2461:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
+550:--- wrote /tmp/atom/fox_env.sh: 174 lines, FOX/OF vars=46
+551:--- fox_env.sh OK (FOX_USE_XZ_UTILS present)
+28465:FOX_VENDOR_CMD=Fox_Before_Recovery_Image FOX_MANIFEST_VER=12.1 BOARD_BOOT_HEADER_VERSION=2 TARGET_ARCH=arm64 TARGET_RECOVERY_ROOT_OUT=/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery
+28467:Building OrangeFox...
+28468:-- Setting up environment variables
+28471:-- This build will use magiskboot for patching boot images ...
+28472:-- Backing up /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root//sbin/magiskboot to: /tmp/fox_build_tmp/ ...
+28499:FOX_VENDOR_CMD=Fox_After_Recovery_Image FOX_MANIFEST_VER=12.1 BOARD_BOOT_HEADER_VERSION=2 TARGET_ARCH=arm64 TARGET_RECOVERY_ROOT_OUT=/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/
+28501:-- Setting up environment variables
 --- build.log tail ---
-[ 99% 26666/26675] //system/security/keystore2:keystore2 strip keystore2
-[ 99% 26667/26675] target Prebuilt: keystore2 (/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/EXECUTABLES/keystore2_intermediates/keystore2)
-[ 99% 26668/26675] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/system/bin/keystore2
-[ 99% 26669/26675] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/relink_binaries-timestamp
-[ 99% 26670/26675] Install: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root/system/bin/recovery
-[ 99% 26671/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/ETC/recovery_text_res_intermediates/installing_text.png
-[ 99% 26672/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/obj/PACKAGING/recovery_intermediates/ramdisk_files-timestamp
-[ 99% 26673/26675] ----- Making uncompressed recovery ramdisk ------
-[ 99% 26674/26675] ----- Making compressed recovery ramdisk ------
-[100% 26675/26675] build /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery.img
+
+===================Finished building OrangeFox===================
+
+Recovery image: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261227-Unofficial-atom.img
+          MD5: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261227-Unofficial-atom.img.md5
+
+Recovery zip: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261227-Unofficial-atom.zip
+          MD5: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261227-Unofficial-atom.zip.md5
+
+==================================================================
 BUILD_EXIT=0
-total 51736
-drwxr-xr-x  2 runner runner      4096 Dec 27 17:24 .
-drwxr-xr-x 11 runner runner      4096 Dec 27 17:24 ..
--rw-r--r--  1 runner runner 134217728 Dec 27 17:24 recovery.img
+total 54320
+drwxr-xr-x  2 runner runner      4096 Dec 27 18:20 .
+drwxr-xr-x 11 runner runner      4096 Dec 27 18:20 ..
+-rw-r--r--  1 runner runner 134217728 Dec 27 18:20 recovery.img
 --- recovery root top-level ---
+FFiles
 acct
 apex
 bin
@@ -316,4 +174,16 @@ vendor_dlkm
 vendor_file_contexts
 vendor_property_contexts
 --- recovery root entry count ---
-3902
+3965
+--- recovery root twres ---
+changelog.txt
+credits.txt
+fonts
+images
+languages
+pages
+resources
+splash.xml
+themes
+translators.txt
+ui.xml
