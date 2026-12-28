@@ -1,5 +1,6 @@
 #!/bin/bash
-# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.13）
+# GitHub Actions 上从零编译 OrangeFox atom recovery 的全流程脚本（v2.14）
+# v2.14: 产物收集改用 OrangeFox hook 生成的 OrangeFox-<ver>-<device>.zip 作为 dist/recovery.zip（含 sdcard/Fox/FoxFiles/Magisk.zip 等 addon）；旧版只 cp recovery.zip 落回 fallback zip 丢了 Magisk.zip
 # v2.8: 用 MIUI 13.0.8.0.SJHCNXM 官方 recovery_dtbo 覆盖 device tree 预置的旧 dtbo.img（见 step 4b）
 # v2.9: patch 0013 让 ramdisk 带上 libopenaes.so（openaes 才能跑）；recovery.zip 打包时替换 installer 占位符(TARGET_DEVICE=atom 等)
 # v2.10: v2.9 的 0013（TWRP_REQUIRED_MODULES）不足以把 libopenaes.so 放进 ramdisk——真正机制是 prebuilt/Android.mk 的
@@ -166,7 +167,29 @@ build/soong/soong_ui.bash --build-mode --all-modules --dir="$PWD" --skip-soong-t
 rc=$?
 echo "BUILD_EXIT=$rc"
 mkdir -p "$B/dist"
-cp "$OUT_DIR/target/product/atom/recovery.img" "$OUT_DIR/target/product/atom/recovery.zip" "$B/dist/" 2>/dev/null || true
+cp "$OUT_DIR/target/product/atom/recovery.img" "$B/dist/recovery.img"
+# [v2.14] OrangeFox hook 生成的正式 zip 叫 OrangeFox-<ver>-<device>.zip（输出名 $FOX_OUT_NAME.zip），不会写 recovery.zip；
+# 旧逻辑只 cp recovery.zip → 落到 step 7 的自打包 fallback，丢掉了 hook zip 里的 sdcard/Fox/FoxFiles/Magisk.zip、OF_initd.zip 等 addon。
+# 这里优先采用 hook 产出的 zip（排除 _lite.zip），并校验占位符；不可用才回退 step 7。
+HOOKZIP="$(ls -t "$OUT_DIR/target/product/atom"/OrangeFox-*.zip 2>/dev/null | grep -v '_lite\.zip$' | head -1 || true)"
+if [ -n "$HOOKZIP" ] && [ -f "$HOOKZIP" ]; then
+  echo "--- OrangeFox hook zip: $HOOKZIP ($(stat -c%s "$HOOKZIP" 2>/dev/null || echo '?') bytes)"
+  if unzip -p "$HOOKZIP" META-INF/com/google/android/update-binary 2>/dev/null | grep -q 'MAIN_DEVICE\|RELEASE_VER'; then
+    echo "--- WARNING: hook zip update-binary still has placeholders (MAIN_DEVICE/RELEASE_VER); falling back to step 7 repack"
+  else
+    cp -f "$HOOKZIP" "$B/dist/recovery.zip"
+    if unzip -l "$B/dist/recovery.zip" 2>/dev/null | grep -q 'sdcard/Fox/FoxFiles/Magisk.zip'; then
+      echo "--- hook zip contains sdcard/Fox/FoxFiles/Magisk.zip OK"
+    else
+      echo "--- WARNING: hook zip missing sdcard/Fox/FoxFiles/Magisk.zip"
+    fi
+  fi
+else
+  echo "--- WARNING: no OrangeFox-*.zip produced by hook in $OUT_DIR/target/product/atom"
+fi
+if [ ! -f "$B/dist/recovery.zip" ]; then
+  cp "$OUT_DIR/target/product/atom/recovery.zip" "$B/dist/" 2>/dev/null || true
+fi
 ls -la "$B/dist" || true
 
 # [v2.12] 诊断：构建日志里与 OrangeFox hook/fox_env 相关的行 + recovery root 概况写到仓库 ci-diag.log（成功也会推送）。
