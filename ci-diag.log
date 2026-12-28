@@ -1,4 +1,4 @@
-run=52145990105 sha=0296f91c06a1e37261100b9435760770a6a2d7e3 rc=0
+run=52341224659 sha=1cc91fbdfcc684416e0fcbdd28acaf1caffc4e48 rc=0
 --- env NOT_ORANGEFOX ---
 (unset)
 --- env FOX_/OF_ ---
@@ -7,7 +7,7 @@ FOX_ASH_IS_BASH=1
 FOX_BUGGED_AOSP_ARB_WORKAROUND=1546300800
 FOX_DELETE_AROMAFM=1
 FOX_ENABLE_APP_MANAGER=1
-FOX_MAINTAINER_PATCH_VERSION=261227
+FOX_MAINTAINER_PATCH_VERSION=261228
 FOX_PATCH_VBMETA_FLAG=1
 FOX_RECOVERY_BOOT_PARTITION=/dev/block/by-name/boot
 FOX_RECOVERY_INSTALL_PARTITION=/dev/block/by-name/recovery
@@ -49,30 +49,30 @@ OF_SUPPORT_VBMETA_AVB2_PATCHING=1
 OF_UNBIND_SDCARD_F2FS=1
 OF_USE_GREEN_LED=0
 --- /tmp fox_env ---
--rw-r--r-- 1 runner runner 9540 Dec 27 17:42 /tmp/atom/fox_env.sh
+-rw-r--r-- 1 runner runner 9539 Dec 28 16:59 /tmp/atom/fox_env.sh
 46
 --- vendor/recovery ---
 b901ba936f5f6e10ed95c17c9c4ae549f92b49de Sat Dec 26 18:38:05 2026 +0100 Merge branch 'main' into 'main'
 total 132
-drwxr-xr-x 12 runner runner  4096 Dec 27 17:42 .
-drwxr-xr-x  5 runner runner  4096 Dec 27 17:42 ..
-drwxr-xr-x  7 runner runner  4096 Dec 27 17:42 .git
--rw-r--r--  1 runner runner    84 Dec 27 17:42 .gitmodules
-drwxr-xr-x  4 runner runner  4096 Dec 27 17:42 Files
-drwxr-xr-x  4 runner runner  4096 Dec 27 17:42 FoxExtras
-drwxr-xr-x  3 runner runner  4096 Dec 27 17:42 FoxFiles
-lrwxrwxrwx  1 runner runner    19 Dec 27 17:42 OrangeFox_A12.sh -> OrangeFox_vendor.sh
-lrwxrwxrwx  1 runner runner    19 Dec 27 17:42 OrangeFox_A14.sh -> OrangeFox_vendor.sh
-lrwxrwxrwx  1 runner runner    19 Dec 27 17:42 OrangeFox_A16.sh -> OrangeFox_vendor.sh
--rwxr-xr-x  1 runner runner 73661 Dec 27 17:42 OrangeFox_vendor.sh
--rw-r--r--  1 runner runner   135 Dec 27 17:42 README.md
-drwxr-xr-x  4 runner runner  4096 Dec 27 17:42 installer
--rw-r--r--  1 runner runner  2204 Dec 27 17:42 orangefox_soong_config.mk
-drwxr-xr-x  6 runner runner  4096 Dec 27 17:42 prebuilt
-drwxr-xr-x  2 runner runner  4096 Dec 27 17:42 security
-drwxr-xr-x  2 runner runner  4096 Dec 27 17:42 signature
-drwxr-xr-x  3 runner runner  4096 Dec 27 17:42 theme_installer
-drwxr-xr-x  2 runner runner  4096 Dec 27 17:42 tools
+drwxr-xr-x 12 runner runner  4096 Dec 28 16:59 .
+drwxr-xr-x  5 runner runner  4096 Dec 28 16:59 ..
+drwxr-xr-x  7 runner runner  4096 Dec 28 16:59 .git
+-rw-r--r--  1 runner runner    84 Dec 28 16:59 .gitmodules
+drwxr-xr-x  4 runner runner  4096 Dec 28 16:59 Files
+drwxr-xr-x  4 runner runner  4096 Dec 28 16:59 FoxExtras
+drwxr-xr-x  3 runner runner  4096 Dec 28 16:59 FoxFiles
+lrwxrwxrwx  1 runner runner    19 Dec 28 16:59 OrangeFox_A12.sh -> OrangeFox_vendor.sh
+lrwxrwxrwx  1 runner runner    19 Dec 28 16:59 OrangeFox_A14.sh -> OrangeFox_vendor.sh
+lrwxrwxrwx  1 runner runner    19 Dec 28 16:59 OrangeFox_A16.sh -> OrangeFox_vendor.sh
+-rwxr-xr-x  1 runner runner 73661 Dec 28 16:59 OrangeFox_vendor.sh
+-rw-r--r--  1 runner runner   135 Dec 28 16:59 README.md
+drwxr-xr-x  4 runner runner  4096 Dec 28 16:59 installer
+-rw-r--r--  1 runner runner  2204 Dec 28 16:59 orangefox_soong_config.mk
+drwxr-xr-x  6 runner runner  4096 Dec 28 16:59 prebuilt
+drwxr-xr-x  2 runner runner  4096 Dec 28 16:59 security
+drwxr-xr-x  2 runner runner  4096 Dec 28 16:59 signature
+drwxr-xr-x  3 runner runner  4096 Dec 28 16:59 theme_installer
+drwxr-xr-x  2 runner runner  4096 Dec 28 16:59 tools
 --- hook refs in build/make ---
 build/make/core/config.mk:614:  FOX_VENDOR :=
 build/make/core/config.mk:617:  FOX_VENDOR := vendor/recovery/OrangeFox_A12.sh
@@ -81,35 +81,35 @@ build/make/core/Makefile:2282:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_Before_
 build/make/core/Makefile:2405:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
 build/make/core/Makefile:2461:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
 --- build.log: hook/OrangeFox messages ---
-530:1195:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
-531:2282:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_Before_Recovery_Image" \
-532:2405:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
-533:2461:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
-550:--- wrote /tmp/atom/fox_env.sh: 174 lines, FOX/OF vars=46
-551:--- fox_env.sh OK (FOX_USE_XZ_UTILS present)
-28465:FOX_VENDOR_CMD=Fox_Before_Recovery_Image FOX_MANIFEST_VER=12.1 BOARD_BOOT_HEADER_VERSION=2 TARGET_ARCH=arm64 TARGET_RECOVERY_ROOT_OUT=/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery
-28467:Building OrangeFox...
-28468:-- Setting up environment variables
-28471:-- This build will use magiskboot for patching boot images ...
-28472:-- Backing up /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root//sbin/magiskboot to: /tmp/fox_build_tmp/ ...
-28499:FOX_VENDOR_CMD=Fox_After_Recovery_Image FOX_MANIFEST_VER=12.1 BOARD_BOOT_HEADER_VERSION=2 TARGET_ARCH=arm64 TARGET_RECOVERY_ROOT_OUT=/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/
-28501:-- Setting up environment variables
+534:1195:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
+535:2282:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_Before_Recovery_Image" \
+536:2405:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
+537:2461:	$(BASH) $(FOX_VENDOR) FOX_VENDOR_CMD="Fox_After_Recovery_Image" \
+554:--- wrote /tmp/atom/fox_env.sh: 174 lines, FOX/OF vars=46
+555:--- fox_env.sh OK (FOX_USE_XZ_UTILS present)
+28469:FOX_VENDOR_CMD=Fox_Before_Recovery_Image FOX_MANIFEST_VER=12.1 BOARD_BOOT_HEADER_VERSION=2 TARGET_ARCH=arm64 TARGET_RECOVERY_ROOT_OUT=/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery
+28471:Building OrangeFox...
+28472:-- Setting up environment variables
+28475:-- This build will use magiskboot for patching boot images ...
+28476:-- Backing up /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/root//sbin/magiskboot to: /tmp/fox_build_tmp/ ...
+28503:FOX_VENDOR_CMD=Fox_After_Recovery_Image FOX_MANIFEST_VER=12.1 BOARD_BOOT_HEADER_VERSION=2 TARGET_ARCH=arm64 TARGET_RECOVERY_ROOT_OUT=/home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/recovery/
+28505:-- Setting up environment variables
 --- build.log tail ---
+Recovery image: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261228-Unofficial-atom.img
+          MD5: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261228-Unofficial-atom.img.md5
 
-===================Finished building OrangeFox===================
-
-Recovery image: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261227-Unofficial-atom.img
-          MD5: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261227-Unofficial-atom.img.md5
-
-Recovery zip: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261227-Unofficial-atom.zip
-          MD5: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261227-Unofficial-atom.zip.md5
+Recovery zip: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261228-Unofficial-atom.zip
+          MD5: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261228-Unofficial-atom.zip.md5
 
 ==================================================================
 BUILD_EXIT=0
-total 54320
-drwxr-xr-x  2 runner runner      4096 Dec 27 18:20 .
-drwxr-xr-x 11 runner runner      4096 Dec 27 18:20 ..
--rw-r--r--  1 runner runner 134217728 Dec 27 18:20 recovery.img
+--- OrangeFox hook zip: /home/runner/work/OrangeFox-atom/OrangeFox-atom/out/target/product/atom/OrangeFox-R12.0_261228-Unofficial-atom.zip (75101339 bytes)
+--- hook zip contains sdcard/Fox/FoxFiles/Magisk.zip OK
+total 127664
+drwxr-xr-x  2 runner runner      4096 Dec 28 17:33 .
+drwxr-xr-x 11 runner runner      4096 Dec 28 17:33 ..
+-rw-r--r--  1 runner runner 134217728 Dec 28 17:33 recovery.img
+-rw-r--r--  1 runner runner  75101339 Dec 28 17:33 recovery.zip
 --- recovery root top-level ---
 FFiles
 acct
